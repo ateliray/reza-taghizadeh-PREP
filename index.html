@@ -2755,6 +2755,66 @@ html.projectModalOpen body{
   }
 }
 
+
+
+/* ===== Edit 69: clearer mobile Web App scroll cue + stronger hero scroll hint ===== */
+@media (max-width:760px), (hover:none) and (pointer:coarse){
+  .webAppWindow{
+    scroll-padding-bottom:28px!important;
+  }
+  .webAppChoices{
+    gap:10px!important;
+  }
+  .webAppChoice,
+  .webAppChoice.hasCardImage{
+    min-height:clamp(190px,34dvh,275px)!important;
+    aspect-ratio:0.50!important;
+    padding:14px!important;
+    background-size:auto 60%!important;
+    background-position:center 10px!important;
+  }
+  .webAppChoice.hasCardImage::before{
+    background:
+      linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.03) 40%,rgba(0,0,0,.46) 63%,rgba(0,0,0,.96) 100%)!important;
+  }
+  .webAppChoice span{
+    font-size:clamp(9px,2.2vw,12px)!important;
+    margin-bottom:4px!important;
+  }
+  .webAppChoice strong{
+    font-size:clamp(26px,6.6vw,38px)!important;
+    line-height:.94!important;
+  }
+  .webAppChoice em{
+    font-size:clamp(9px,2.2vw,12px)!important;
+    margin-top:6px!important;
+  }
+}
+@media (max-width:380px){
+  .webAppChoice,
+  .webAppChoice.hasCardImage{
+    min-height:190px!important;
+    background-size:auto 58%!important;
+  }
+}
+@media (max-width:620px) and (orientation:portrait){
+  #hint{
+    bottom:calc(env(safe-area-inset-bottom, 0px) + 5.2vh)!important;
+    font-size:clamp(34px,9.5vw,56px)!important;
+    letter-spacing:.22em!important;
+    font-weight:520!important;
+    opacity:.96!important;
+    text-shadow:0 4px 20px rgba(0,0,0,.76), 0 0 22px rgba(255,255,255,.22)!important;
+    animation:scrollHintSpring 1.05s cubic-bezier(.18,.9,.2,1.25) infinite!important;
+  }
+}
+@keyframes scrollHintSpring{
+  0%,100%{transform:translateX(-50%) translateY(0) scale(1); opacity:.92;}
+  30%{transform:translateX(-50%) translateY(16px) scale(1.10); opacity:1;}
+  52%{transform:translateX(-50%) translateY(-5px) scale(.98); opacity:1;}
+  70%{transform:translateX(-50%) translateY(8px) scale(1.04); opacity:.98;}
+}
+
 </style>
 </head>
 <body>
