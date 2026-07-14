@@ -3665,6 +3665,12 @@ html.initialLoadLock body{
     }
   }
 
+  function preloadAround(center, radius=32){
+    const start = Math.max(1, center - radius);
+    const end = Math.min(TOTAL, center + radius);
+    for(let n=start; n<=end; n++) requestFrame(n, false);
+  }
+
   function render(){
     smoothTarget += (rawTarget - smoothTarget) * FRAME_INERTIA;
     current += (smoothTarget - current) * FRAME_FOLLOW;
