@@ -2666,6 +2666,95 @@ html.projectModalOpen body{
   }
 }
 
+
+/* ===== Edit 68: Web App modal close button + mobile card proportions ===== */
+.webAppClose{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  position:sticky!important;
+  top:0!important;
+  float:right!important;
+  margin:-6px -6px 8px 12px!important;
+  width:38px!important;
+  height:38px!important;
+  border:1px solid rgba(48,48,48,.26)!important;
+  border-radius:0!important;
+  background:rgba(238,238,236,.88)!important;
+  color:#303030!important;
+  font-size:30px!important;
+  line-height:1!important;
+  cursor:pointer!important;
+  z-index:10!important;
+  backdrop-filter:blur(8px)!important;
+}
+.webAppClose:hover{
+  background:#fff!important;
+}
+@media (max-width:760px), (hover:none) and (pointer:coarse){
+  .webAppWindow{
+    width:clamp(244px, calc(100vw - 150px), 420px)!important;
+    max-width:420px!important;
+    padding:16px!important;
+  }
+  .webAppWindow h3{
+    font-size:clamp(25px,6.2vw,34px)!important;
+    line-height:1.04!important;
+    margin-top:16px!important;
+  }
+  .webAppWindow p{
+    font-size:13.5px!important;
+    line-height:1.45!important;
+  }
+  .webAppMiniEyebrow{
+    font-size:9px!important;
+    letter-spacing:.22em!important;
+  }
+  .webAppChoices{
+    grid-template-columns:1fr!important;
+    gap:12px!important;
+  }
+  .webAppChoice,
+  .webAppChoice.hasCardImage{
+    min-height:clamp(250px,52vh,390px)!important;
+    aspect-ratio:0.58!important;
+    padding:18px!important;
+    background-size:auto 76%!important;
+    background-position:center 16px!important;
+  }
+  .webAppChoice span{
+    font-size:clamp(10px,2.5vw,13px)!important;
+    letter-spacing:.18em!important;
+    margin-bottom:6px!important;
+  }
+  .webAppChoice strong{
+    font-size:clamp(31px,8vw,46px)!important;
+    line-height:.94!important;
+    letter-spacing:-.02em!important;
+  }
+  .webAppChoice em{
+    font-size:clamp(10px,2.6vw,13px)!important;
+    letter-spacing:.22em!important;
+    margin-top:8px!important;
+  }
+  .webAppChoice.comingSoon::after{
+    top:14px!important;
+    right:14px!important;
+    font-size:10px!important;
+    letter-spacing:.18em!important;
+    padding:9px 12px!important;
+  }
+}
+@media (max-width:380px){
+  .webAppWindow{
+    width:calc(100vw - 116px)!important;
+  }
+  .webAppChoice,
+  .webAppChoice.hasCardImage{
+    min-height:245px!important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2865,6 +2954,7 @@ html.projectModalOpen body{
 <div aria-hidden="true" class="webAppModal" id="webAppModal">
 <div class="webAppBackdrop" data-close-webapps=""></div>
 <div aria-label="Web App examples" aria-modal="true" class="webAppWindow" role="dialog">
+<button class="webAppClose" type="button" aria-label="Close Web App examples" data-close-webapps="">×</button>
 <div class="webAppMiniEyebrow">Web App Examples</div>
 <h3>Choose a project experience.</h3>
 <p>Open a dedicated project Web App and move through the presentation directly from your browser or phone.</p>
