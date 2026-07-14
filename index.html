@@ -3185,6 +3185,134 @@ html.initialLoadLock body{
   will-change:auto!important;
 }
 
+
+
+/* ===== Edit 79: Web App cards — larger phone on right, copy on left, dark navy ===== */
+.webAppChoice.paradiseChoice,
+.webAppChoice.oakChoice{
+  min-height:clamp(270px,31vw,390px)!important;
+  background:#07142d!important;
+  background-image:
+    radial-gradient(circle at 78% 34%,rgba(225,167,48,.13),transparent 35%),
+    linear-gradient(135deg,#091a38 0%,#061126 58%,#030917 100%)!important;
+  padding:clamp(20px,2.5vw,32px)!important;
+  justify-content:center!important;
+  align-items:flex-start!important;
+  border-top:4px solid var(--gold)!important;
+}
+.webAppChoice.paradiseChoice::before,
+.webAppChoice.oakChoice::before{
+  background:linear-gradient(90deg,rgba(3,9,23,.18) 0%,rgba(3,9,23,.04) 45%,rgba(3,9,23,.18) 100%)!important;
+  z-index:1!important;
+}
+.webAppChoice.paradiseChoice span,
+.webAppChoice.paradiseChoice strong,
+.webAppChoice.paradiseChoice em,
+.webAppChoice.oakChoice span,
+.webAppChoice.oakChoice strong,
+.webAppChoice.oakChoice em{
+  position:relative!important;
+  z-index:4!important;
+  width:43%!important;
+  max-width:43%!important;
+  text-align:left!important;
+  align-self:flex-start!important;
+}
+.webAppChoice.paradiseChoice strong,
+.webAppChoice.oakChoice strong{
+  font-size:clamp(31px,3.8vw,58px)!important;
+}
+.webAppPhoneArt{
+  position:absolute!important;
+  right:clamp(-8px,.7vw,10px)!important;
+  top:50%!important;
+  width:clamp(210px,29vw,410px)!important;
+  height:112%!important;
+  transform:translateY(-50%)!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  z-index:2!important;
+  filter:drop-shadow(0 28px 36px rgba(0,0,0,.55))!important;
+  transition:transform .75s cubic-bezier(.22,.61,.36,1)!important;
+  pointer-events:none!important;
+}
+.webAppChoice.paradiseChoice:hover .webAppPhoneArt{
+  transform:translateY(-52%) scale(1.035)!important;
+}
+.oakPhoneArt{
+  position:absolute!important;
+  right:clamp(18px,3vw,48px)!important;
+  top:50%!important;
+  width:clamp(150px,20vw,280px)!important;
+  aspect-ratio:9/18.8!important;
+  transform:translateY(-50%) rotate(8deg)!important;
+  z-index:2!important;
+  border-radius:clamp(25px,2.6vw,40px)!important;
+  padding:clamp(7px,.8vw,11px)!important;
+  background:linear-gradient(145deg,#d9c4af,#735b4c 38%,#181717 76%)!important;
+  box-shadow:0 30px 55px rgba(0,0,0,.62),inset 0 0 0 2px rgba(255,255,255,.18)!important;
+  transition:transform .75s cubic-bezier(.22,.61,.36,1)!important;
+  pointer-events:none!important;
+}
+.oakPhoneArt::before{
+  content:""!important;
+  position:absolute!important;
+  left:50%!important;
+  top:clamp(6px,.65vw,9px)!important;
+  width:27%!important;
+  height:clamp(5px,.5vw,7px)!important;
+  transform:translateX(-50%)!important;
+  border-radius:999px!important;
+  background:#050505!important;
+  z-index:3!important;
+}
+.oakPhoneArt img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  border-radius:clamp(19px,2vw,31px)!important;
+  filter:contrast(1.04) brightness(.92)!important;
+}
+.webAppChoice.oakChoice:hover .oakPhoneArt{
+  transform:translateY(-52%) rotate(5deg) scale(1.035)!important;
+}
+.webAppChoice.comingSoon::after{
+  top:16px!important;
+  right:16px!important;
+  z-index:5!important;
+}
+@media(max-width:620px){
+  .webAppChoice.paradiseChoice,
+  .webAppChoice.oakChoice{
+    min-height:270px!important;
+    padding:22px!important;
+  }
+  .webAppChoice.paradiseChoice span,
+  .webAppChoice.paradiseChoice strong,
+  .webAppChoice.paradiseChoice em,
+  .webAppChoice.oakChoice span,
+  .webAppChoice.oakChoice strong,
+  .webAppChoice.oakChoice em{
+    width:45%!important;
+    max-width:45%!important;
+  }
+  .webAppPhoneArt{
+    right:-26px!important;
+    width:250px!important;
+    height:108%!important;
+  }
+  .oakPhoneArt{
+    right:12px!important;
+    width:148px!important;
+  }
+  .webAppChoice.paradiseChoice strong,
+  .webAppChoice.oakChoice strong{
+    font-size:34px!important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -3396,12 +3524,14 @@ html.initialLoadLock body{
 <h3>Choose a project experience.</h3>
 <p>Open a dedicated project Web App and move through the presentation directly from your browser or phone.</p>
 <div class="webAppChoices">
-<a class="webAppChoice paradiseChoice hasCardImage" href="https://ateliray.github.io/paradise-farmaniye-sonbol/paradise.html" rel="noopener" style="--card-image:url('portfolio_assets_73/asset_039.png')" target="_blank">
+<a class="webAppChoice paradiseChoice hasCardImage" href="https://ateliray.github.io/paradise-farmaniye-sonbol/paradise.html" rel="noopener" target="_blank">
+<img class="webAppPhoneArt" src="portfolio_assets_73/asset_039.png" alt="Paradise Web App phone preview" loading="lazy"/>
 <span>01</span>
 <strong>Paradise</strong>
 <em>Open Web App</em>
 </a>
-<div aria-disabled="true" class="webAppChoice oakChoice hasCardImage comingSoon" role="button" style="--card-image:url('portfolio_assets_73/asset_040.jpg')">
+<div aria-disabled="true" class="webAppChoice oakChoice hasCardImage comingSoon" role="button">
+<div class="oakPhoneArt" aria-hidden="true"><img src="portfolio_assets_73/asset_040.jpg" alt="" loading="lazy"/></div>
 <span>02</span>
 <strong>Oak Villa</strong>
 <em>Coming Soon</em>
