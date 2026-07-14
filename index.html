@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;display=swap" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<!-- Edit 77: fix hero frame playback after staged preload -->
 <!-- Edit 65: critical hero frames preload to reduce the short black screen before the animation starts -->
 <link rel="preload" as="image" href="30fps_webP_small/frame_0001.webp" fetchpriority="high"/>
 <link rel="preload" as="image" href="30fps_webP_small/frame_0002.webp"/>
@@ -3543,7 +3544,7 @@ html.initialLoadLock body{
     requested.add(n);
     const img = new Image();
     img.decoding = 'async';
-    img.onload = () => {
+    img.addEventListener('load', () => {
       heroLoadedTotal++;
       if(initialGate && n <= INITIAL_HERO_TARGET){
         heroLoadedForGate++;
@@ -3551,10 +3552,10 @@ html.initialLoadLock body{
         tryHideInitialLoader();
       }
       if(heroLoadedTotal >= TOTAL) preloadDeferredAssets();
-    };
-    img.onerror = () => {
+    }, {once:true});
+    img.addEventListener('error', () => {
       console.warn('Hero frame failed:', n);
-    };
+    }, {once:true});
     img.src = srcFor(n);
     images[n] = img;
     return img;
@@ -3672,10 +3673,20 @@ html.initialLoadLock body{
     const show = Math.max(1, Math.min(TOTAL, Math.round(current)));
     preloadAround(show, 32);
     const img = requestFrame(show);
+
     if(show !== lastShown){
-      if(img && img.complete) frameEl.src = img.src;
-      else img.onload = () => { frameEl.src = img.src; };
-      lastShown = show;
+      const applyFrame = () => {
+        if(img && img.naturalWidth > 0 && Math.abs(show - Math.round(current)) <= 3){
+          frameEl.src = img.src;
+          lastShown = show;
+        }
+      };
+
+      if(img && img.complete && img.naturalWidth > 0){
+        applyFrame();
+      }else if(img){
+        img.addEventListener('load', applyFrame, {once:true});
+      }
     }
     requestAnimationFrame(render);
   }
