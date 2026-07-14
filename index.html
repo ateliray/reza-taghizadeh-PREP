@@ -2556,6 +2556,116 @@ body.navSolid #topBar{
   user-select:none!important;
 }
 
+
+
+/* ===== Edit 66: mobile modal sizing + safe overlay layer ===== */
+/* Browser address bars on iOS/Android are controlled by the browser, not the site.
+   This edit keeps our own pop-up windows clear of the top/bottom browser zones and
+   gives much larger tappable backdrop margins on phones. */
+.webAppModal,
+.projectDetailModal{
+  z-index:5000!important;
+}
+html.projectModalOpen,
+html.projectModalOpen body{
+  overflow:hidden!important;
+}
+@media (max-width: 760px), (hover: none) and (pointer: coarse){
+  .webAppBackdrop,
+  .projectDetailBackdrop{
+    background:rgba(6,7,10,.72)!important;
+    backdrop-filter:blur(10px)!important;
+  }
+  .webAppWindow,
+  .projectDetailWindow{
+    left:50%!important;
+    top:calc(env(safe-area-inset-top, 0px) + 104px)!important;
+    bottom:calc(env(safe-area-inset-bottom, 0px) + 86px)!important;
+    width:clamp(276px, calc(100vw - 112px), 560px)!important;
+    max-width:560px!important;
+    max-height:none!important;
+    height:auto!important;
+    transform:translateX(-50%)!important;
+    overflow:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    padding:18px!important;
+    border-top-width:4px!important;
+    box-sizing:border-box!important;
+  }
+  .webAppModal.isOpen .webAppWindow,
+  .projectDetailModal.isOpen .projectDetailWindow{
+    transform:translateX(-50%)!important;
+  }
+  .projectDetailWindow{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    gap:16px!important;
+  }
+  .projectDetailClose{
+    position:sticky!important;
+    top:0!important;
+    margin-left:auto!important;
+    margin-bottom:6px!important;
+    right:auto!important;
+    z-index:3!important;
+    width:38px!important;
+    height:38px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    background:rgba(255,255,255,.82)!important;
+    backdrop-filter:blur(8px)!important;
+  }
+  .projectDetailMain{
+    height:min(34dvh,300px)!important;
+    max-height:300px!important;
+  }
+  .projectDetailThumbs{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:8px!important;
+  }
+  .projectDetailThumbs button{
+    height:58px!important;
+  }
+  .projectDetailCopy h3,
+  .webAppWindow h3{
+    font-size:clamp(32px,8vw,46px)!important;
+    line-height:1.02!important;
+  }
+  .projectDetailCopy p,
+  .webAppWindow p{
+    font-size:15px!important;
+    line-height:1.56!important;
+  }
+  .projectDetailHint{
+    margin-top:18px!important;
+  }
+  .webAppChoices{
+    gap:14px!important;
+  }
+  .webAppChoice.hasCardImage,
+  .webAppChoice{
+    min-height:190px!important;
+  }
+}
+@media (max-width: 380px){
+  .webAppWindow,
+  .projectDetailWindow{
+    width:calc(100vw - 72px)!important;
+    top:calc(env(safe-area-inset-top, 0px) + 94px)!important;
+    bottom:calc(env(safe-area-inset-bottom, 0px) + 76px)!important;
+  }
+}
+
+
+/* Edit 67: mobile portrait hero role text shifted left to align with the curtain edge */
+@media (max-width:620px) and (orientation:portrait){
+  .aboutStack{
+    left:calc(50% - 7ch)!important;
+    transform:none!important;
+  }
+}
+
 </style>
 </head>
 <body>
