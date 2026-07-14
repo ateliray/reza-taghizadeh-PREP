@@ -18,7 +18,7 @@
 <link rel="preload" as="image" href="30fps_webP_small/frame_0016.webp"/>
 
 <title>Reza Taghizadeh</title>
-<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=YWZKHsRX1RWXoqjCKohqt-kfqHd8sAOfD23Bo5ONbnAoq03swvn2dqv1mcy3J4R19uC8FNclzHdvjCj3DFPq9kAzl16i8j45O-01vQJGLKdNXrDWVw7A8af52x-AGSPGwoQETW6kmhFHXaOD3BTBdzu9brNPyv-EcsaUz_vEGI6WhZIwo2iRS2saaNcxXppsg8MMvZI_Eo16pKoxCUBAAERo8igjrvn6w5mjajZIQXsnZItZmxxmeVMyToHkzW4xoHUDJQH5JYcdkPTcmjMSlwBZoVpwJol6xQQXv7e_LtBHjTDoRfK1xGcq6oMLyqWz" charset="UTF-8"></script><style>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=Cw5eWLX4mLam35crvwV2BIrFe1p-gro9ucgVLmnh5dZ3jPYmlHbZF2aZn3o_BzwnHqrzszBkk6XZ2O3tqIS2xvphPc5JHGLFyw1sWj4sbG-DbmS2eXP0e7sRov2r7PHI_oMuDV7NnwkIrmBgElr-M8evf_KdTAF49gCZK4jIa8ALH4O6o03hb0mL8TaisGL-BzuqLCLWa5ejdQNMWz5CUVtYT6jhM0nBE2VKLjrme8FJkztgJIaGom5glIJdFDIGfUGyqBTEHoSv5ehED4rQjA" charset="UTF-8"></script><style>
   :root{
     --navy:#000b3d;
     --dark:#303030;
@@ -3000,58 +3000,124 @@ html.projectModalOpen body{
   68%{transform:translateX(-50%) translateY(8px);}
 }
 
-/* ===== Edit 72: larger desktop loader logo, only logo flashes ===== */
+
+/* ===== Edit 72: mobile-safe loader + clean scroll V arrow + real Web App image scaling ===== */
+#loader .loaderContent{
+  animation:none!important;
+}
+#loader .loaderLogo,
+#loader .loaderText{
+  will-change:opacity,transform!important;
+  animation:loaderBreathPulse 1.55s ease-in-out infinite!important;
+}
+#loader .loaderText{
+  animation-delay:.08s!important;
+}
+@keyframes loaderBreathPulse{
+  0%,100%{opacity:.34;transform:scale(.982) translateY(0);}
+  50%{opacity:1;transform:scale(1.025) translateY(-1px);}
+}
+#hint{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  line-height:1!important;
+  animation:scrollHintFloatOnly 1.02s cubic-bezier(.22,.86,.28,1) infinite!important;
+}
+#hint::after{
+  display:none!important;
+  content:none!important;
+}
+#hint .hintText{
+  display:block!important;
+}
+#hint .hintArrow{
+  display:block!important;
+  width:clamp(76px,20vw,118px)!important;
+  height:auto!important;
+  overflow:visible!important;
+  filter:drop-shadow(0 5px 14px rgba(0,0,0,.68))!important;
+}
+#hint .hintArrow path{
+  fill:none!important;
+  stroke:rgba(255,255,255,.94)!important;
+  stroke-width:6!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+@keyframes scrollHintFloatOnly{
+  0%,100%{transform:translateX(-50%) translateY(0);}
+  48%{transform:translateX(-50%) translateY(14px);}
+  68%{transform:translateX(-50%) translateY(7px);}
+}
+@media (max-width:620px) and (orientation:portrait){
+  #hint{
+    bottom:calc(env(safe-area-inset-bottom, 0px) + 5.8vh)!important;
+    font-size:clamp(34px,9.5vw,56px)!important;
+    letter-spacing:.22em!important;
+    animation:scrollHintFloatOnly 1.02s cubic-bezier(.22,.86,.28,1) infinite!important;
+  }
+  #hint .hintArrow{
+    width:clamp(82px,23vw,124px)!important;
+    margin-top:2px!important;
+  }
+}
+@media (max-width:760px), (hover:none) and (pointer:coarse){
+  .webAppChoice,
+  .webAppChoice.hasCardImage{
+    min-height:clamp(168px,25dvh,214px)!important;
+    aspect-ratio:.58!important;
+    background-size:100% 100%, auto 30%!important;
+    background-repeat:no-repeat,no-repeat!important;
+    background-position:center center, center 16px!important;
+  }
+}
+@media (max-width:380px){
+  .webAppChoice,
+  .webAppChoice.hasCardImage{
+    min-height:162px!important;
+    background-size:100% 100%, auto 28%!important;
+    background-position:center center, center 15px!important;
+  }
+}
+
+
+
+/* ===== Edit 73: loader logo only breathes + flashes; loading text stays still ===== */
 #loader .loaderContent{
   animation:none!important;
 }
 #loader .loaderLogo{
-  width:clamp(180px,18vw,330px)!important;
-  animation:loaderLogoOnlyFlash 1.85s ease-in-out infinite!important;
-  opacity:.95!important;
+  width:clamp(128px,24vw,232px)!important;
+  max-width:none!important;
+  height:auto!important;
+  opacity:.86!important;
+  transform-origin:center center!important;
+  will-change:opacity,transform!important;
+  animation:loaderLogoBreathFlash 1.9s ease-in-out infinite!important;
 }
-#loader .loaderText,
-#loader .loaderProgressTrack,
-#loaderProgress{
+#loader .loaderText{
   animation:none!important;
-  opacity:1!important;
-}
-@keyframes loaderLogoOnlyFlash{
-  0%,100%{
-    opacity:.42;
-    transform:translateY(0) scale(1);
-  }
-  50%{
-    opacity:1;
-    transform:translateY(-2px) scale(1);
-  }
-}
-@media (max-width:760px), (hover:none) and (pointer:coarse){
-  #loader .loaderLogo{
-    width:clamp(96px,24vw,154px)!important;
-  }
-}
-
-/* ===== Edit 73: loader logo true opacity flash, mobile width half screen ===== */
-#loader .loaderLogo{
-  animation:loaderLogoOpacityFlash 1.65s ease-in-out infinite!important;
+  opacity:.78!important;
   transform:none!important;
-  opacity:1!important;
+  will-change:auto!important;
 }
-@keyframes loaderLogoOpacityFlash{
+@keyframes loaderLogoBreathFlash{
   0%,100%{
     opacity:.28;
-    transform:none;
+    transform:scale(.94);
   }
   50%{
     opacity:1;
-    transform:none;
+    transform:scale(1.08);
   }
 }
-@media (max-width:760px), (hover:none) and (pointer:coarse){
+@media (max-width:620px){
   #loader .loaderLogo{
     width:50vw!important;
-    max-width:260px!important;
-    min-width:150px!important;
+    max-width:50vw!important;
   }
 }
 
@@ -3098,7 +3164,7 @@ html.projectModalOpen body{
 </div>
 </div>
 </section>
-<div id="hint">scroll</div>
+<div id="hint"><span class="hintText">scroll</span><svg class="hintArrow" viewBox="0 0 120 46" aria-hidden="true" focusable="false"><path d="M14 8 L60 38 L106 8"></path></svg></div>
 <button aria-label="Back to top" id="topBtn">
 <svg fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 <line stroke="currentColor" stroke-linecap="round" stroke-width="2" x1="12" x2="12" y1="20" y2="9"></line>
@@ -3331,28 +3397,37 @@ html.projectModalOpen body{
   const requested = new Set();
   let loaded = 0;
   let initialLoaderHidden = false;
+  let loaderFirstFrameReady = false;
+  let loaderMinimumTimePassed = false;
   function hideInitialLoader(){
     if(initialLoaderHidden) return;
     initialLoaderHidden = true;
     if(loaderProgress) loaderProgress.style.width = '100%';
     if(loaderEl) loaderEl.classList.add('loaderDone');
   }
+  function tryHideInitialLoader(){
+    if(loaderFirstFrameReady && loaderMinimumTimePassed) hideInitialLoader();
+  }
+  setTimeout(() => {
+    loaderMinimumTimePassed = true;
+    tryHideInitialLoader();
+  }, 1400);
 
   function requestFrame(n){
     n = Math.max(1, Math.min(TOTAL, Math.round(n)));
     if(requested.has(n)) return images[n];
     requested.add(n);
     const img = new Image();
-    img.onload = () => {
+    const markDone = () => {
       loaded++;
-      if(loaderProgress) loaderProgress.style.width = Math.min(100, loaded / TOTAL * 100) + '%';
-      if(loaded >= 280) hideInitialLoader();
+      if(loaderProgress) loaderProgress.style.width = Math.min(100, Math.max(14, loaded / TOTAL * 100)) + '%';
+      if(n === 1 || loaded >= 18){
+        loaderFirstFrameReady = true;
+        tryHideInitialLoader();
+      }
     };
-    img.onerror = () => {
-      loaded++;
-      if(loaderProgress) loaderProgress.style.width = Math.min(100, loaded / TOTAL * 100) + '%';
-      if(loaded >= 280) hideInitialLoader();
-    };
+    img.onload = markDone;
+    img.onerror = markDone;
     img.src = srcFor(n);
     images[n] = img;
     return img;
@@ -3364,17 +3439,18 @@ html.projectModalOpen body{
     }
   }
 
-  // Edit 65: keep first frame requested by HTML/preload; then warm the first part of the sequence.
+  // Edit 72: show the branded loader briefly, then reveal the site as soon as the first frames are ready.
   if(!frameEl.getAttribute('src')) frameEl.src = srcFor(1);
-  preloadAround(1, 60);
-  let bgIndex = 1;
+  requestFrame(1);
+  preloadAround(1, 18);
+  let bgIndex = 20;
   setInterval(() => {
-    for(let i=0;i<10;i++){
+    for(let i=0;i<3;i++){
       if(bgIndex <= TOTAL) requestFrame(bgIndex++);
     }
-  }, 55);
-  // Safety: do not trap the user if a mobile browser blocks a few frame requests.
-  setTimeout(() => { hideInitialLoader(); }, 6000);
+  }, 95);
+  // Absolute safety: never let iOS/slow networks trap the user behind a loading screen.
+  setTimeout(() => { hideInitialLoader(); }, 3200);
 
   let progress = 0, rawTarget = 1, smoothTarget = 1, current = 1, lastShown = 0, capProgress = 0;
 
