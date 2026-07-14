@@ -3638,6 +3638,61 @@ html.initialLoadLock body{
 }
 
 </style>
+
+<style id="edit82-overrides">
+/* ===== Edit 82: Oak Villa must match Paradise card exactly ===== */
+.webAppChoice.paradiseChoice,
+.webAppChoice.oakChoice{
+  background:#07142d!important;
+  background-color:#07142d!important;
+  background-image:
+    radial-gradient(circle at 78% 34%,rgba(225,167,48,.13),transparent 35%),
+    linear-gradient(135deg,#091a38 0%,#061126 58%,#030917 100%)!important;
+  background-size:100% 100%!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  transition:transform .35s ease,box-shadow .35s ease,filter .35s ease!important;
+}
+.webAppChoice.oakChoice{
+  pointer-events:auto!important;
+  cursor:default!important;
+  filter:none!important;
+}
+.webAppChoice.oakChoice::before{
+  background:linear-gradient(90deg,rgba(3,9,23,.18) 0%,rgba(3,9,23,.04) 45%,rgba(3,9,23,.18) 100%)!important;
+}
+.webAppChoice.oakChoice:hover{
+  transform:translateY(-6px)!important;
+  box-shadow:0 20px 64px rgba(0,0,0,.24)!important;
+  filter:grayscale(0) contrast(1.04) saturate(1.04)!important;
+}
+.webAppChoice.oakChoice .webAppPhoneArt{
+  right:clamp(8px,1.4vw,22px)!important;
+  top:50%!important;
+  width:clamp(168px,23.2vw,328px)!important;
+  height:90%!important;
+  transform:translateY(-50%)!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  transition:transform .75s cubic-bezier(.22,.61,.36,1)!important;
+  filter:drop-shadow(0 28px 36px rgba(0,0,0,.55))!important;
+}
+.webAppChoice.oakChoice:hover .webAppPhoneArt{
+  transform:translateY(-52%) scale(1.035)!important;
+}
+@media(max-width:620px){
+  .webAppChoice.oakChoice .webAppPhoneArt{
+    right:-8px!important;
+    width:200px!important;
+    height:90%!important;
+  }
+}
+</style>
+
+<style id="edit83-contact-bg">
+/* ===== Edit 83: Contact background ===== */
+#contact{background:#303030!important;}
+</style>
 </head>
 <body>
 <div id="loader" aria-label="Loading site" aria-live="polite">
