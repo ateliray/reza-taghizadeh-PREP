@@ -9,6 +9,11 @@
 #services #hnHeading{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(30px,3.6vw,54px);line-height:1.16;margin:0 0 8px;color:#fff;letter-spacing:-.025em}
 #services .hnFounder{font-size:14px;color:#c9ced7;margin:0 0 18px;line-height:1.6}
 .hnNarrative{max-width:1020px}.hnNarrative p{font-size:16px;line-height:1.7;color:#edf0f5;margin:0 0 13px;letter-spacing:0}
+.hnAudience{margin:22px 0 8px;color:#edf0f5;font-size:15px;line-height:1.8}
+#services .hnAudienceTitle{margin:0 0 6px;font-size:inherit;color:inherit;font-weight:600}
+.hnAudience ul{margin:0;padding-inline-start:20px;list-style:disc}
+.hnAudience li{margin:2px 0;padding-inline-start:3px}
+.hnAudience li::marker{color:#e4ac2b}
 .hnShowcase{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:355px;padding:24px 28px 10px;gap:4px;direction:ltr;isolation:isolate}
 .hnBuilding{position:absolute;bottom:0;width:50%;height:100%;object-fit:cover;z-index:-2;opacity:1}
 .hnBuildingParadise{left:0;object-position:center bottom;mask-image:linear-gradient(90deg,#000 80%,transparent)}.hnBuildingOak{right:0;object-position:center bottom;mask-image:linear-gradient(90deg,transparent,#000 20%)}
@@ -18,6 +23,8 @@
 .hnProjectCopy p{font:12px/1.55 Arial,sans-serif;color:#e4e7ec;max-width:160px;margin:9px 0 0}.hnPhoneLink{width:56%;max-width:235px;flex-shrink:0;display:block;transition:transform .3s}.hnPhoneLink:hover{transform:translateY(-5px)}.hnPhone{width:100%;height:305px;object-fit:contain;display:block;filter:none!important}
 .hnProjectOak .hnProjectCopy{padding-left:4px}.hnShare{position:relative;padding:0 36px 23px!important;margin:0!important;color:#c3cbd6!important;font-size:13px!important;line-height:1.6!important}
 .hnExplore:hover,.hnVisit:hover{background:#f3c14d}.hnFeature a:focus-visible,#services .servicePanel:focus-visible{outline:3px solid #edb437;outline-offset:4px}
+.hnExplore{justify-content:center;min-width:130px}
+.hnProjectCopy p{min-height:3.1em}
 #services .hnCompactServices{display:grid!important;grid-template-columns:1fr 1fr!important;gap:24px!important}
 #services .hnCompactServices .servicePanel{display:grid!important;grid-template-columns:1.15fr .85fr!important;align-items:center!important;min-height:0!important;border-top:3px solid #e1aa2d!important;padding:0!important}
 #services .hnCompactServices .serviceCopy{grid-column:1;grid-row:1;padding:22px 8px 22px 22px!important;order:0!important;min-width:0}
@@ -42,3 +49,13 @@ html[lang=fa] .hnCompactServices .servicePanel{direction:ltr}html[lang=fa] .hnCo
 html[lang=fa] .contactPhone .contactValue,html[lang=fa] .contactEmail .contactValue{direction:ltr;unicode-bidi:embed}
 @media(max-width:760px){.hnIntro{padding:24px 22px 10px}.hnVisit{padding:10px;gap:7px}.hnVisit span{font-size:10px}.hnBrand>span{font-size:10px}.hnNarrative p{font-size:15px}.hnShowcase{padding:14px 15px 0;min-height:285px}.hnPhone{height:245px}.hnExplore{font-size:9px;padding:6px;gap:5px}.hnPlay{width:20px;height:20px}.hnProject h3{font-size:23px}.hnProjectCopy p{font-size:11px}.hnShare{padding:15px 22px 22px!important}#services .hnCompactServices{gap:14px!important}#services .hnCompactServices .serviceCopy{padding:16px 6px 16px 16px!important}#services .hnCompactServices .serviceCopy p{font-size:12px!important}#topBar .languageSwitch{margin-left:4px}.languageSwitch button{padding:8px 4px}}
 @media(max-width:540px){.hnBrandRow{align-items:center;gap:10px}.hnBrand>img{width:56px;height:39px}.hnBrand>span{max-width:145px;letter-spacing:.12em}.hnVisit img{width:23px}.hnVisit span{font-size:9px}.hnVisit{padding:10px 8px}.hnShowcase{gap:8px;padding:8px 12px 14px;align-items:end}.hnProject{flex-direction:column!important;gap:0}.hnPhoneLink{width:100%;max-width:165px;order:0}.hnPhone{height:215px}.hnProjectCopy{order:1;width:100%;text-align:center!important;padding:0!important}.hnNumber{display:none}.hnProject h3{font-size:23px;margin-bottom:10px}.hnExplore{font-size:10px;padding:8px;letter-spacing:.03em}.hnProjectCopy p{margin:8px auto 0;font-size:11px}.hnBuilding{width:65%;opacity:.55}.hnShare{text-align:center;font-size:12px!important}.hnNarrative p{font-size:14px;line-height:1.8}#services .hnCompactServices{grid-template-columns:1fr!important}#services .hnCompactServices .serviceImage{min-height:140px!important}#services .hnCompactServices .serviceImage img{max-height:185px}#services .hnCompactServices .serviceCopy p{font-size:14px!important}#services .hnCompactServices .serviceCopy h3{font-size:27px!important}#topBar .languageSwitch{position:relative;margin-left:0;gap:0}.languageSwitch button{font-size:10px;padding:8px 3px}.languageSwitch span{font-size:9px}#topBar{column-gap:6px!important}}
+/* Align from the phones down; caption wrapping must never lift a project column. */
+@media(max-width:540px){
+  #services .hnShowcase{align-items:start}
+  #services .hnProject{justify-content:flex-start;align-self:start}
+  #services .hnProject h3{min-height:1.5em;line-height:1.5}
+  #services .hnExplore{width:100%;max-width:170px;min-width:0;box-sizing:border-box}
+  #services .hnProjectCopy p{max-width:none;min-height:3.1em;line-height:1.55}
+  #services .hnAudience{font-size:14px}
+}
+@media(max-width:360px){#services .hnBrandRow{flex-wrap:wrap}}
