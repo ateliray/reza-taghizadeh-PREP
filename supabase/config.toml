@@ -1,0 +1,3 @@
+[functions.rt-studio]
+# JWTs are validated explicitly with Auth /user inside the function before every operation.
+verify_jwt = false

@@ -1,0 +1,13 @@
+/* Space for the RT Studio tab in the existing portfolio navigation. */
+#topBar{justify-content:flex-end!important;gap:clamp(15px,2.4vw,38px)!important;}
+#topBar>a[href="rt-studio/"]{position:relative!important;z-index:1001!important;white-space:nowrap;}
+#topBar>a{white-space:nowrap;}
+@media(max-width:1100px){#topBar .topBrandName{font-size:17px!important;}#topBar{gap:18px!important;}}
+@media(max-width:920px){
+ #topBar{padding-top:66px!important;padding-bottom:14px!important;min-height:104px!important;justify-content:space-between!important;align-items:center!important;gap:8px!important;}
+ #topBar>.languageSwitch{position:absolute;right:20px;top:18px;}
+ #topBar .topBrand{flex-direction:row!important;align-items:center!important;}
+ #topBar .topBrandName{max-width:none!important;white-space:nowrap!important;}
+ #topBar>a{font-size:12px!important;letter-spacing:.01em!important;}
+}
+@media(max-width:360px){#topBar{padding-left:12px!important;padding-right:12px!important;gap:5px!important;}#topBar>a{font-size:10px!important;}}
