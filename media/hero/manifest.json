@@ -5,22 +5,22 @@
   "variants": {
     "mobile": {
       "maxWidth": 960,
-      "quality": 64,
-      "bytes": 33391364,
+      "quality": 48,
+      "bytes": 27704992,
       "firstFrame": {
-        "bytes": 85536,
+        "bytes": 71210,
         "width": 960,
         "height": 540
       }
     },
     "desktop": {
-      "maxWidth": 1440,
-      "quality": 72,
-      "bytes": 65174518,
+      "maxWidth": 1280,
+      "quality": 54,
+      "bytes": 45084072,
       "firstFrame": {
-        "bytes": 189936,
-        "width": 1440,
-        "height": 810
+        "bytes": 125780,
+        "width": 1280,
+        "height": 720
       }
     }
   },
