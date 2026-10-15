@@ -115,15 +115,6 @@
 <!-- Edit 77: fix hero frame playback after staged preload -->
 <!-- Edit 65: critical hero frames preload to reduce the short black screen before the animation starts -->
 <link rel="preload" as="image" href="30fps_webP_small/frame_0001.webp" fetchpriority="high"/>
-<link rel="preload" as="image" href="30fps_webP_small/frame_0002.webp"/>
-<link rel="preload" as="image" href="30fps_webP_small/frame_0003.webp"/>
-<link rel="preload" as="image" href="30fps_webP_small/frame_0004.webp"/>
-<link rel="preload" as="image" href="30fps_webP_small/frame_0005.webp"/>
-<link rel="preload" as="image" href="30fps_webP_small/frame_0006.webp"/>
-<link rel="preload" as="image" href="30fps_webP_small/frame_0008.webp"/>
-<link rel="preload" as="image" href="30fps_webP_small/frame_0010.webp"/>
-<link rel="preload" as="image" href="30fps_webP_small/frame_0012.webp"/>
-<link rel="preload" as="image" href="30fps_webP_small/frame_0016.webp"/>
 
 <title>Reza Taghizadeh</title>
 <style>
@@ -4600,6 +4591,7 @@ html.initialLoadLock body{
 </div>
 </section>
 </main>
+<script src="portfolio-media-loader.js"></script>
 <script>
   const TOTAL = 750;
   const PAD = 4;
@@ -4619,122 +4611,26 @@ html.initialLoadLock body{
 
   const pad = n => String(n).padStart(PAD,'0');
   const srcFor = n => DIR + 'frame_' + pad(n) + EXT;
-  const images = new Array(TOTAL + 1);
-  const requested = new Set();
-  const INITIAL_HERO_TARGET = Math.ceil(TOTAL * 0.30); // 225 of 750
-  const INITIAL_MAX_MS = 8000;
-  // Visible page images load in parallel with the first 225 hero frames.
-  // They do not delay the 225-frames-or-5-seconds loader gate.
-  const INITIAL_PAGE_ASSET_URLS = [
-    'portfolio_assets_73/asset_003.jpg',
-    'portfolio_assets_73/asset_004.webp','portfolio_assets_73/asset_005.webp','portfolio_assets_73/asset_006.webp','portfolio_assets_73/asset_007.webp','portfolio_assets_73/asset_008.webp',
-    'portfolio_assets_73/asset_035.webp','portfolio_assets_73/asset_036.png','portfolio_assets_73/asset_037.png','portfolio_assets_73/asset_038.png'
-  ];
-  const DEFERRED_ASSET_URLS = [
-    'portfolio_assets_73/asset_009.webp','portfolio_assets_73/asset_010.webp','portfolio_assets_73/asset_011.webp','portfolio_assets_73/asset_012.jpg',
-    'portfolio_assets_73/asset_013.webp','portfolio_assets_73/asset_014.webp','portfolio_assets_73/asset_015.webp','portfolio_assets_73/asset_016.webp','portfolio_assets_73/asset_017.webp',
-    'portfolio_assets_73/asset_018.webp','portfolio_assets_73/asset_019.webp','portfolio_assets_73/asset_020.webp','portfolio_assets_73/asset_021.webp','portfolio_assets_73/asset_022.webp','portfolio_assets_73/asset_023.webp',
-    'portfolio_assets_73/asset_024.webp','portfolio_assets_73/asset_025.webp','portfolio_assets_73/asset_026.webp','portfolio_assets_73/asset_027.webp','portfolio_assets_73/asset_028.webp','portfolio_assets_73/asset_029.webp',
-    'portfolio_assets_73/asset_030.webp','portfolio_assets_73/asset_031.webp','portfolio_assets_73/asset_032.webp','portfolio_assets_73/asset_033.webp','portfolio_assets_73/asset_034.webp',
-    'portfolio_assets_73/asset_039.png','portfolio_assets_73/asset_040.jpg','portfolio_assets_73/asset_041.png',
-    'portfolio_assets_73/asset_042.png','portfolio_assets_73/asset_043.png','portfolio_assets_73/asset_044.png','portfolio_assets_73/asset_045.png','portfolio_assets_73/asset_046.png',
-    'portfolio_assets_73/asset_047.png','portfolio_assets_73/asset_048.png','portfolio_assets_73/asset_049.png'
-  ];
-
-  let heroLoadedForGate = 0;
-  let heroLoadedTotal = 0;
+  // Load only the nearby scroll frames; never queue the full 750-frame film.
   let initialLoaderHidden = false;
-  let backgroundIndex = INITIAL_HERO_TARGET + 1;
-  let deferredAssetsStarted = false;
-
-  function keepAtTop(){
-    if(!initialLoaderHidden) window.scrollTo(0,0);
-  }
-  window.addEventListener('scroll', keepAtTop, {passive:true});
-
-  function updateInitialProgress(){
-    const heroPart = Math.min(1, heroLoadedForGate / INITIAL_HERO_TARGET);
-    if(loaderProgress) loaderProgress.style.width = Math.max(3, Math.min(99, Math.round(heroPart * 100))) + '%';
-  }
-
-  function preloadInitialPageAssets(){
-    INITIAL_PAGE_ASSET_URLS.forEach((url, index) => {
-      setTimeout(() => {
-        const img = new Image();
-        img.decoding = 'async';
-        img.src = url;
-      }, index * 30);
-    });
-  }
-
-  function preloadDeferredAssets(){
-    if(deferredAssetsStarted) return;
-    deferredAssetsStarted = true;
-    DEFERRED_ASSET_URLS.forEach((url, index) => {
-      setTimeout(() => {
-        const img = new Image();
-        img.decoding = 'async';
-        img.src = url;
-      }, index * 45);
-    });
-  }
-
+  const initialFrames = new Set();
   function hideInitialLoader(){
     if(initialLoaderHidden) return;
     initialLoaderHidden = true;
-    window.removeEventListener('scroll', keepAtTop);
-    window.scrollTo(0,0);
     document.documentElement.classList.remove('initialLoadLock');
     if(loaderProgress) loaderProgress.style.width = '100%';
     if(loaderEl) loaderEl.classList.add('loaderDone');
-    requestAnimationFrame(() => window.scrollTo(0,0));
-    setTimeout(() => window.scrollTo(0,0), 120);
-    setTimeout(() => window.scrollTo(0,0), 500);
-    startBackgroundHeroPreload();
   }
-
-  function tryHideInitialLoader(){
-    // Whichever happens first: 225 real hero frames, or the 8-second cap.
-    if(heroLoadedForGate >= INITIAL_HERO_TARGET) hideInitialLoader();
-  }
-
-  setTimeout(hideInitialLoader, INITIAL_MAX_MS);
-
-  function requestFrame(n, initialGate=false){
-    n = Math.max(1, Math.min(TOTAL, Math.round(n)));
-    if(requested.has(n)) return images[n];
-    requested.add(n);
-    const img = new Image();
-    img.decoding = 'async';
-    img.addEventListener('load', () => {
-      heroLoadedTotal++;
-      if(initialGate && n <= INITIAL_HERO_TARGET){
-        heroLoadedForGate++;
-        updateInitialProgress();
-        tryHideInitialLoader();
-      }
-      if(heroLoadedTotal >= TOTAL) preloadDeferredAssets();
-    }, {once:true});
-    img.addEventListener('error', () => {
-      console.warn('Hero frame failed:', n);
-    }, {once:true});
-    img.src = srcFor(n);
-    images[n] = img;
-    return img;
-  }
-
-  function startBackgroundHeroPreload(){
-    const timer = setInterval(() => {
-      const batch = 4;
-      for(let i=0;i<batch && backgroundIndex<=TOTAL;i++,backgroundIndex++) requestFrame(backgroundIndex,false);
-      if(backgroundIndex > TOTAL) clearInterval(timer);
-    }, 90);
-  }
-
-  if(!frameEl.getAttribute('src')) frameEl.src = srcFor(1);
-  preloadInitialPageAssets();
-  for(let i=1;i<=INITIAL_HERO_TARGET;i++) requestFrame(i,true);
-  updateInitialProgress();
+  const heroMedia = RTMediaLoader.create({
+    total: TOTAL, srcFor, concurrency: 3, capacity: 32, radius: 6,
+    onLoad(n){
+      if(n <= 3) initialFrames.add(n);
+      if(!initialLoaderHidden && loaderProgress) loaderProgress.style.width = Math.max(3, initialFrames.size / 3 * 100) + '%';
+      if(initialFrames.size >= 3) hideInitialLoader();
+    }
+  });
+  setTimeout(hideInitialLoader, 4000);
+  RTMediaLoader.watchPageImages(document);
 
   let progress = 0, rawTarget = 1, smoothTarget = 1, current = 1, lastShown = 0, capProgress = 0;
 
@@ -4827,34 +4723,19 @@ html.initialLoadLock body{
     }
   }
 
-  function preloadAround(center, radius=32){
-    const start = Math.max(1, center - radius);
-    const end = Math.min(TOTAL, center + radius);
-    for(let n=start; n<=end; n++) requestFrame(n, false);
-  }
-
   function render(){
     smoothTarget += (rawTarget - smoothTarget) * FRAME_INERTIA;
     current += (smoothTarget - current) * FRAME_FOLLOW;
     capProgress += (progress - capProgress) * TEXT_INERTIA;
     updateCaptions();
     const show = Math.max(1, Math.min(TOTAL, Math.round(current)));
-    preloadAround(show, 32);
-    const img = requestFrame(show);
-
-    if(show !== lastShown){
-      const applyFrame = () => {
-        if(img && img.naturalWidth > 0 && Math.abs(show - Math.round(current)) <= 3){
-          frameEl.src = img.src;
-          lastShown = show;
-        }
-      };
-
-      if(img && img.complete && img.naturalWidth > 0){
-        applyFrame();
-      }else if(img){
-        img.addEventListener('load', applyFrame, {once:true});
-      }
+    const rect = heroScroll.getBoundingClientRect();
+    const active = document.visibilityState !== 'hidden' && rect.bottom > 0 && rect.top < window.innerHeight;
+    heroMedia.plan(show, active);
+    const ready = heroMedia.nearest(show);
+    if(ready && ready.id !== lastShown){
+      frameEl.src = ready.image.src;
+      lastShown = ready.id;
     }
     requestAnimationFrame(render);
   }
