@@ -114,7 +114,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <!-- Edit 77: fix hero frame playback after staged preload -->
 <!-- Edit 65: critical hero frames preload to reduce the short black screen before the animation starts -->
-<link rel="preload" as="image" href="30fps_webP_small/frame_0001.webp" fetchpriority="high"/>
+<link rel="preload" as="image" href="media/hero/mobile/frame_0001.webp" imagesrcset="media/hero/mobile/frame_0001.webp 960w, media/hero/desktop/frame_0001.webp 1280w" imagesizes="100vw" fetchpriority="high"/>
 
 <title>Reza Taghizadeh</title>
 <style>
@@ -4361,7 +4361,7 @@ html.initialLoadLock body{
 </nav>
 <section aria-label="Hero scroll sequence" id="heroScroll">
 <div id="sticky">
-<img alt="Reza Taghizadeh hero animation frame" id="frame" src="30fps_webP_small/frame_0001.webp" fetchpriority="high" decoding="sync"/>
+<img alt="Reza Taghizadeh hero image sequence" id="frame" src="media/hero/mobile/frame_0001.webp" srcset="media/hero/mobile/frame_0001.webp 960w, media/hero/desktop/frame_0001.webp 1280w" sizes="100vw" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='30fps_webP_small/frame_0001.webp'"/>
 <div id="captions">
 <div class="cap word" id="capW1">Concept</div>
 <div class="cap word" id="capW2">Design</div>
@@ -4592,6 +4592,7 @@ html.initialLoadLock body{
 </section>
 </main>
 <script src="portfolio-media-loader.js"></script>
+<script src="hero-sequence.js"></script>
 <script>
   const TOTAL = 750;
   const PAD = 4;
@@ -4611,9 +4612,12 @@ html.initialLoadLock body{
 
   const pad = n => String(n).padStart(PAD,'0');
   const srcFor = n => DIR + 'frame_' + pad(n) + EXT;
-  // Load only the nearby scroll frames; never queue the full 750-frame film.
+  const heroSmall = matchMedia('(max-width: 900px)').matches;
+  const heroVariant = heroSmall ? 'mobile' : 'desktop';
+  const heroMode = new URLSearchParams(location.search).get('heroRenderer') === 'canvas' ? 'canvas' : 'img';
+  const heroAPI = window.RTHero || {create: () => ({plan(){}, nearest(){return null;}}), createRenderer: () => ({draw(){}})};
+  const heroRenderer = heroAPI.createRenderer(frameEl, {mode: heroMode});
   let initialLoaderHidden = false;
-  const initialFrames = new Set();
   function hideInitialLoader(){
     if(initialLoaderHidden) return;
     initialLoaderHidden = true;
@@ -4621,16 +4625,18 @@ html.initialLoadLock body{
     if(loaderProgress) loaderProgress.style.width = '100%';
     if(loaderEl) loaderEl.classList.add('loaderDone');
   }
-  const heroMedia = RTMediaLoader.create({
-    total: TOTAL, srcFor, concurrency: 3, capacity: 32, radius: 6,
-    onLoad(n){
-      if(n <= 3) initialFrames.add(n);
-      if(!initialLoaderHidden && loaderProgress) loaderProgress.style.width = Math.max(3, initialFrames.size / 3 * 100) + '%';
-      if(initialFrames.size >= 3) hideInitialLoader();
-    }
+  const heroMedia = heroAPI.create({
+    total: TOTAL,
+    srcFor: n => 'media/hero/' + heroVariant + '/frame_' + pad(n) + EXT,
+    originalFor: srcFor,
+    frameBytes: heroSmall ? 960 * 540 * 4 : 1280 * 720 * 4,
+    byteBudget: (heroSmall ? 32 : 64) * 1024 * 1024,
+    saveData: !!navigator.connection?.saveData,
+    onReady: hideInitialLoader
   });
   setTimeout(hideInitialLoader, 4000);
-  RTMediaLoader.watchPageImages(document);
+  window.RTMediaLoader?.watchPageImages(document);
+  let lastHeroTick = performance.now(), lastHeroInput = performance.now(), previousHeroTarget = 1;
 
   let progress = 0, rawTarget = 1, smoothTarget = 1, current = 1, lastShown = 0, capProgress = 0;
 
@@ -4724,19 +4730,21 @@ html.initialLoadLock body{
   }
 
   function render(){
-    smoothTarget += (rawTarget - smoothTarget) * FRAME_INERTIA;
-    current += (smoothTarget - current) * FRAME_FOLLOW;
-    capProgress += (progress - capProgress) * TEXT_INERTIA;
+    const now = performance.now();
+    const elapsed = Math.min(50, now - lastHeroTick);
+    lastHeroTick = now;
+    if(Math.abs(rawTarget - previousHeroTarget) > .01){ lastHeroInput = now; previousHeroTarget = rawTarget; }
+    const step = factor => 1 - Math.pow(1 - factor, elapsed / (1000 / 60));
+    smoothTarget += (rawTarget - smoothTarget) * step(FRAME_INERTIA);
+    current += (smoothTarget - current) * step(FRAME_FOLLOW);
+    capProgress += (progress - capProgress) * step(TEXT_INERTIA);
     updateCaptions();
     const show = Math.max(1, Math.min(TOTAL, Math.round(current)));
     const rect = heroScroll.getBoundingClientRect();
     const active = document.visibilityState !== 'hidden' && rect.bottom > 0 && rect.top < window.innerHeight;
-    heroMedia.plan(show, active);
-    const ready = heroMedia.nearest(show);
-    if(ready && ready.id !== lastShown){
-      frameEl.src = ready.image.src;
-      lastShown = ready.id;
-    }
+    const moving = now - lastHeroInput < 650 || Math.abs(rawTarget - current) > .5;
+    heroMedia.plan(show, {active, moving});
+    if(active) heroRenderer.draw(heroMedia.nearest(show));
     requestAnimationFrame(render);
   }
 
