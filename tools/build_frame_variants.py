@@ -4,11 +4,12 @@ from PIL import Image, ImageOps
 from concurrent.futures import ThreadPoolExecutor
 import json
 import hashlib
+from io import BytesIO
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / '30fps_webP_small'
 OUT = ROOT / 'media' / 'hero'
-VARIANTS = {'mobile': (960, 64), 'desktop': (1440, 72)}
+VARIANTS = {'mobile': (960, 48), 'desktop': (1280, 54)}
 
 def build(source):
     result = {'name': source.name, 'original': source.stat().st_size}
@@ -18,8 +19,20 @@ def build(source):
             copy = image.copy()
             copy.thumbnail((width, 10000), Image.Resampling.LANCZOS)
             target = OUT / name / source.name
-            copy.save(target, format='WEBP', quality=quality, method=4)
-            result[name] = {'bytes': target.stat().st_size, 'width': copy.width, 'height': copy.height}
+            # Never ship a recompression larger than the master. Prefer quality before width.
+            ceiling = max(4096, int(source.stat().st_size * (0.60 if name == 'mobile' else 0.85)))
+            encoded = None
+            for candidate in range(quality, 29, -6):
+                stream = BytesIO()
+                copy.save(stream, format='WEBP', quality=candidate, method=5)
+                encoded = stream.getvalue()
+                if len(encoded) <= ceiling:
+                    break
+            if len(encoded) >= source.stat().st_size:
+                encoded = source.read_bytes()
+            target.write_bytes(encoded)
+            with Image.open(target) as validated:
+                result[name] = {'bytes': target.stat().st_size, 'width': validated.width, 'height': validated.height}
     return result
 
 def main():
