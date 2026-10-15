@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "frames": 750,
+  "originalBytes": 59769564,
+  "variants": {
+    "mobile": {
+      "maxWidth": 960,
+      "quality": 64,
+      "bytes": 33391364,
+      "firstFrame": {
+        "bytes": 85536,
+        "width": 960,
+        "height": 540
+      }
+    },
+    "desktop": {
+      "maxWidth": 1440,
+      "quality": 72,
+      "bytes": 65174518,
+      "firstFrame": {
+        "bytes": 189936,
+        "width": 1440,
+        "height": 810
+      }
+    }
+  },
+  "sourceDigest": "fe4f665cdd26241bee19cd32cb73cf39349ddad3551e156fa8fbc483d3a511c1"
+}
