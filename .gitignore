@@ -9,3 +9,13 @@
 node_modules/
 tools/editor-history/
 tools/uploaded-originals/
+
+# Local handoff evidence and one-time generators are not website assets.
+/rt-studio/review-v32/build-v32.cjs
+/rt-studio/review-v32/check-v32.cjs
+/rt-studio/review-v32/v32-checks.json
+/rt-studio/review-v32/v32-*.png
+PRIVATE-HANDOFF/
+**/RT-STUDIO-01-HISTORY.*
+**/RT-STUDIO-UX-HISTORY.*
+**/history-coverage.json

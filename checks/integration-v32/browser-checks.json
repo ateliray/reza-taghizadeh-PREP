@@ -1,0 +1,128 @@
+[
+  {
+    "check": "owner project empty timeline",
+    "emptyFolders": 3,
+    "height": 1200,
+    "overflow": false,
+    "timelines": 1,
+    "width": 1920
+  },
+  {
+    "check": "owner empty facade",
+    "emptyFolders": 3,
+    "headings": [
+      "اطلاعات فضا",
+      "خواسته‌های طراح",
+      "خروجی‌های نیرو",
+      "تاریخچهٔ طراحی",
+      "موارد باز این فضا"
+    ],
+    "overflow": false,
+    "timelines": 1
+  },
+  {
+    "check": "empty stage details",
+    "rows": 12,
+    "columns": [
+      "مرحله",
+      "وضعیت",
+      "مسئول",
+      "شروع",
+      "موعد پایان"
+    ],
+    "firstRow": "۱. دریافت اطلاعاتثبت نشدهتعیین نشدهثبت نشدهثبت نشده"
+  },
+  {
+    "check": "empty folder has no lobby images",
+    "images": 0,
+    "text": "—هنوز فایلی در دسترس نیست.فایل‌های همین پروژه یا فضا پس از ثبت در این پوشه نمایش داده می‌شوند."
+  },
+  {
+    "check": "client empty facade",
+    "headings": [
+      "اطلاعات فضا",
+      "اطلاعاتی که از شما نیاز داریم",
+      "نسخه‌های ارائه‌شده",
+      "تاریخچهٔ طراحی"
+    ],
+    "overflow": false,
+    "text": "ر داخلی\nالهه\nمسئول اجرا\nتایم‌لاین نما\nجزئیات مراحل و موعدها\nاطلاعات پروژه\nکانسپت\nتأیید شما\nرندر\nبررسی شما\nنقشه‌های اجرا\nتحویل\nمرحلهٔ جاری هنوز ثبت نشده است.\nتاریخ‌ها و مسئول مراحل پس از ثبت برنامه نمایش داده می‌شوند.\nمیز کار\nفایل‌ها\nسوابق\nزمان‌بندی\nمالی\nاطلاعات فضا\nنما\n＋\nنقشه‌ها\n۰ فایل در دسترس\nهنوز فایلی ثبت نشده ‹\n＋\nوضع موجود\n۰ فایل در دسترس\nهنوز فایلی ثبت نشده ‹\n＋\nکانسپت و اتود\n۰ فایل در دسترس\nهنوز فایلی ثبت نشده ‹\nهنوز فایلی در این بخش برای شما ارائه نشده است.\nاطلاعاتی که از شما نیاز داریم\n—\n\nهنوز درخواست مدرکی برای این فضا ثبت نشده است.\n\nنسخه‌های ارائه‌شده\n—\n\nهنوز نسخه‌ای برای بررسی شما ارائه نشده است.\n\nتاریخچهٔ طراحی\nنما\nسوابق تصمیم‌ها\nبا ثبت دو تصویر، مقایسه در دسترس قرار می‌گیرد.\nمقایسه\n—\nهنوز نسخه‌ای در تاریخچه نیست.\n\nاتود اولیه و نسخه‌های بعدی این فضا در این بخش نمایش داده می‌شوند.\n\nموکاپ نقش‌ها · داده‌ها و اقدام‌ها نمونه‌اند؛ با بازخوانی صفحه پاک می‌شوند.\n1920 × 1200 · HP Z24i",
+    "timelines": 1
+  },
+  {
+    "check": "manager dashboard",
+    "overflow": false,
+    "projects": "۳\n۱\n۱\nهرمیداس\n۴۸٪\nلواسان\n۷۲٪",
+    "title": "میز مدیریت داخلی"
+  },
+  {
+    "check": "employee dashboard",
+    "overflow": false,
+    "projects": "۲\n۱\nهرمیداس\n۴۸٪",
+    "title": "کارهای من"
+  },
+  {
+    "check": "accountant dashboard",
+    "overflow": false,
+    "timelines": 0,
+    "title": "میز حسابداری"
+  },
+  {
+    "brokenImages": 0,
+    "check": "populated lobby",
+    "timeline": "تایم‌لاین لابی\nجزئیات مراحل و موعدها\n✓\nدریافت اطلاعات\n✓\nکانسپت\n✓\nتأیید طراح\n✓\nتأیید کارفرما\n✓\nمجوز مالی\n✓\nمدل و رندر\nبررسی داخلی\nتأیید رندر\nنقشه‌های اجرا\nبررسی نهایی\nتسویه\nتحویل\nاکنون: بازبینی نسخهٔ ۰۰۷ توسط مدیر داخلی · موعد نمونه: ۲۵ آبان\nگام بعد: ثبت نتیجهٔ بازبینی",
+    "title": "میز کار لابی"
+  },
+  {
+    "check": "compare two selected versions",
+    "title": "مقایسهٔ دو نسخه",
+    "images": 2
+  },
+  {
+    "check": "responsive empty space",
+    "documentWidth": 1351,
+    "emptyFolders": 3,
+    "height": 900,
+    "overflow": false,
+    "timelines": 1,
+    "width": 1366
+  },
+  {
+    "check": "responsive empty space",
+    "documentWidth": 1009,
+    "emptyFolders": 3,
+    "height": 768,
+    "overflow": false,
+    "timelines": 1,
+    "width": 1024
+  },
+  {
+    "check": "responsive empty space",
+    "documentWidth": 375,
+    "emptyFolders": 3,
+    "height": 844,
+    "overflow": false,
+    "timelines": 1,
+    "width": 390
+  },
+  {
+    "check": "logout route",
+    "url": "http://127.0.0.1:8786/rt-studio/review-v32/rt-studio-v32-auth.html"
+  },
+  {
+    "check": "auth refresh mobile",
+    "heading": "ورود به RT Studio",
+    "overflow": false,
+    "width": 390
+  },
+  {
+    "check": "return to hero",
+    "heroReady": "true",
+    "heroTop": 0,
+    "scrollY": 0
+  },
+  {
+    "check": "portfolio tab routes to v32 auth",
+    "url": "http://127.0.0.1:8786/rt-studio/review-v32/rt-studio-v32-auth.html"
+  }
+]

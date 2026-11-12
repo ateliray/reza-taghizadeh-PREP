@@ -41,9 +41,9 @@ function fixture({auth=false,role='owner'}={}){
  };
 }
 
-test('portfolio RT Studio entry resolves to the included v31 login and preserves legacy entry',()=>{
+test('portfolio entry uses v32 while the prior v31 reference and legacy entry remain available',()=>{
  const entry=fs.readFileSync(path.join(root,'rt-studio/index.html'),'utf8');
- assert.match(entry,/review-v31\/rt-studio-v31-auth\.html/);
+ assert.match(entry,/review-v32\/rt-studio-v32-auth\.html/);
  assert(fs.existsSync(path.join(root,'rt-studio/legacy-index.html')));
  const site=fs.readFileSync(path.join(root,'index.html'),'utf8');
  assert.match(site,/href=["'](?:\.\/)?rt-studio\//);

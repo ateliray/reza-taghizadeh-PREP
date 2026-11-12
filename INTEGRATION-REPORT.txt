@@ -1,3 +1,14 @@
+CURRENT PREVIEW — RT Studio v32, 2026-11-12
+Canonical implementation: rt-studio/review-v32
+Entry: /rt-studio/
+Preview: http://127.0.0.1:8786/rt-studio/
+Branch: preview/rt-studio-v32-2026-11-12
+Current report and remaining work: TASK-SUMMARIES/rt-studio-v32-integration-2026-11-12.txt
+Validation: 60 Node tests passed; integrated browser checks and screenshots in checks/integration-v32.
+Private handoff histories are not included. Authentication and data remain demo-only.
+
+HISTORICAL v31 REPORT (superseded by the current report above)
+
 پیش‌نمایش مشترک سایت رضا تقی‌زاده و RT Studio — ۱۲ نوامبر ۲۰۲۶
 
 شاخه: preview/rt-studio-v31-2026-11-12

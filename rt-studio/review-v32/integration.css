@@ -1,0 +1,15 @@
+/* Navigation for the shared portfolio preview; the v32 layout stays isolated. */
+.studio-integration-nav{display:flex;align-items:center;justify-content:flex-end;gap:14px;direction:rtl;flex-wrap:wrap}
+.studio-integration-nav a{font-family:Vazirmatn,Tahoma,sans-serif;font-size:12px;font-weight:400;line-height:1.8;color:#587887;text-decoration:none;white-space:nowrap}
+.studio-integration-nav a:hover{color:#244a5b;text-decoration:underline;text-underline-offset:4px}
+.studio-integration-nav a:focus-visible{outline:3px solid #1088ce;outline-offset:4px;border-radius:3px}
+.top .studio-integration-nav{gap:12px}
+@media(max-width:1100px){.top .studio-integration-nav{gap:8px}.top .studio-integration-nav a{font-size:11px}}
+@media(max-width:700px){
+ .top .studio-integration-nav{grid-column:1/-1;grid-row:3;justify-content:space-between;gap:12px;padding-top:1px}
+ .top .studio-integration-nav a{font-size:11px}
+}
+@media(max-width:600px){
+ body>header .studio-integration-nav{align-items:flex-end;flex-direction:column;gap:2px;max-width:165px}
+ body>header .studio-integration-nav a{font-size:10px}
+}

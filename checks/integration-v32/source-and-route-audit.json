@@ -1,0 +1,19 @@
+{
+  "originalFilesVerified": 20,
+  "unchangedRuntimeFiles": 8,
+  "htmlChanges": "only integration stylesheet and navigation script",
+  "routes": [
+    {
+      "base": "http://127.0.0.1:8786/",
+      "auth": "http://127.0.0.1:8786/rt-studio/review-v32/rt-studio-v32-auth.html",
+      "dashboard": "http://127.0.0.1:8786/rt-studio/review-v32/rt-studio-v32-roles.html?role=owner",
+      "back": "http://127.0.0.1:8786/#heroScroll"
+    },
+    {
+      "base": "https://ateliray.github.io/reza-taghizadeh-PREP/",
+      "auth": "https://ateliray.github.io/reza-taghizadeh-PREP/rt-studio/review-v32/rt-studio-v32-auth.html",
+      "dashboard": "https://ateliray.github.io/reza-taghizadeh-PREP/rt-studio/review-v32/rt-studio-v32-roles.html?role=owner",
+      "back": "https://ateliray.github.io/reza-taghizadeh-PREP/#heroScroll"
+    }
+  ]
+}
