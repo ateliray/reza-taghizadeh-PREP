@@ -6,7 +6,7 @@
  nav.className='studio-integration-nav';
  nav.setAttribute('aria-label','رفت‌وآمد بین سایت و RT Studio');
  const back=document.createElement('a');
- back.href='../../#projects';
+ back.href='../../#heroScroll';
  back.textContent='بازگشت به سایت';
  back.setAttribute('aria-label','بازگشت به سایت رضا تقی‌زاده');
  nav.append(back);
