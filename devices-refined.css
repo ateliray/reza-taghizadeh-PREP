@@ -1,0 +1,45 @@
+/* Phone geometry and status bar follow the supplied slim metallic reference. */
+#services .hnShowcase{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);padding:32px 0 36px;align-items:center;min-height:0}
+#services .hnProject{display:flex;align-items:center;gap:0;width:100%;min-width:0}
+#services .hnProjectCopy{flex:1;width:auto;min-width:0;padding:0 12px;text-align:center!important;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#services .hnProjectCopy h3{width:100%;text-align:center;margin:0 0 16px;line-height:1.2}
+#services .hnProjectCopy .hnExplore{justify-content:center;align-self:center;width:130px;min-width:0;max-width:100%;box-sizing:border-box}
+#services .hnProjectCopy p{width:100%;max-width:170px;min-height:3.1em;margin:12px auto 0;text-align:center;line-height:1.55}
+#services .hnPhoneLink{width:190px;min-width:0;max-width:none;flex:0 0 190px;margin:0;perspective:1200px;transform:none}
+#services .hnDevice{box-sizing:border-box;width:190px;height:400px;padding:6px;border-radius:32px;border:1px solid #c4b49c;background:linear-gradient(100deg,#594d3d 0%,#e7d9c4 2%,#8c7a63 3%,#292724 4%,#bdae97 96%,#e1d4bd 98%,#766550 100%);box-shadow:0 0 0 1px #423e36,inset 0 0 0 1px #e2d4be80,0 12px 24px #0005;--rx:0deg;--ry:0deg;transform:rotateX(var(--rx)) rotateY(var(--ry))}
+#services .hnDeviceScreen{height:100%;display:flex;flex-direction:column;align-items:stretch;border-radius:26px;background:#000;overflow:hidden;box-shadow:0 0 0 1px #101010}
+#services .hnDevice::before{width:2px;height:28px;left:-3px;top:72px;border-radius:2px;background:linear-gradient(90deg,#70624e,#c4b49d);box-shadow:0 36px 0 #9e8d75}
+#services .hnDevice::after{right:-3px;top:92px;width:2px;height:40px;background:linear-gradient(90deg,#d2c2a8,#776b59);border-radius:2px}
+#services .hnStatus{display:flex;align-items:center;justify-content:space-between;flex:0 0 39px;padding:7px 9px 0;color:#fff;font:600 10px/1 Arial,sans-serif;direction:ltr;box-sizing:border-box;position:relative}
+#services .hnStatus::before{content:"";position:absolute;left:calc(50% - 13px);top:2px;width:26px;height:2px;background:#191919;border-radius:2px}
+#services .hnStatus::after{content:"";position:absolute;left:calc(50% + 18px);top:1px;width:3px;height:3px;background:#112234;box-shadow:0 0 0 1px #20242a;border-radius:50%}
+#services .hnStatusIcons{display:flex;align-items:center;gap:3px}
+#services .hnStatusIcons svg{height:8px;width:auto;display:block}
+#services .hnStatusIcons svg:last-child{height:9px}
+#services .hnAppScreen{display:block;width:100%;height:auto;flex:0 0 auto;object-fit:contain}
+@media(max-width:900px){
+ #services .hnShowcase{gap:32px}
+ #services .hnPhoneLink{width:160px;flex-basis:160px}
+ #services .hnDevice{width:160px;height:337px;padding:5px;border-radius:28px}
+ #services .hnDeviceScreen{border-radius:23px}
+ #services .hnStatus{flex-basis:32px;padding:5px 7px 0;font-size:9px}
+ #services .hnStatusIcons{gap:2px}
+ #services .hnStatusIcons svg{height:7px}
+ #services .hnStatusIcons svg:last-child{height:8px}
+ #services .hnProjectCopy{padding:0 8px}
+ #services .hnProjectCopy h3{font-size:22px}
+ #services .hnProjectCopy .hnExplore{width:120px;font-size:10px}
+}
+@media(max-width:600px){
+ #services .hnShowcase{gap:12px;padding:24px 10px 30px;align-items:start}
+ #services .hnProject{flex-direction:column!important;align-items:center;gap:22px}
+ #services .hnPhoneLink{order:0;width:142px;flex:0 0 auto;max-width:100%}
+ #services .hnDevice{width:142px;height:299px;padding:4px;border-radius:25px}
+ #services .hnDeviceScreen{border-radius:21px}
+ #services .hnStatus{flex-basis:29px;font-size:8px;padding:5px 7px 0}
+ #services .hnStatusIcons svg{height:6px}
+ #services .hnStatusIcons svg:last-child{height:7px}
+ #services .hnProjectCopy{order:1;width:100%;padding:0}
+ #services .hnProjectCopy h3{font-size:22px;min-height:0;margin-bottom:13px}
+ #services .hnProjectCopy p{font-size:11px;margin-top:10px;min-height:3.1em}
+}

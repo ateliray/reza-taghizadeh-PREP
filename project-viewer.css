@@ -1,0 +1,48 @@
+#projectDetailModal .projectDetailBackdrop{background:#050608d9!important;backdrop-filter:blur(12px)!important}
+#projectDetailModal .projectDetailWindow{display:flex!important;flex-direction:column!important;gap:0!important;width:min(1480px,calc(100vw - 72px))!important;max-width:none!important;max-height:calc(100dvh - 64px)!important;height:auto!important;top:50%!important;bottom:auto!important;left:50%!important;transform:translate(-50%,-50%)!important;padding:0!important;overflow:auto!important;background:#121417!important;color:#f3f0e9!important;border:1px solid #ffffff20!important;border-top:3px solid #c6a356!important;box-shadow:0 30px 100px #0009!important;direction:ltr!important}
+#projectDetailModal .projectDetailClose{position:absolute!important;top:12px!important;right:12px!important;margin:0!important;width:36px!important;height:36px!important;background:#ffffff08!important;border:1px solid #ffffff24!important;color:#eee!important;z-index:20!important;font:26px/1 Arial!important}
+#projectDetailModal .galleryHeading{padding:25px 64px 8px;text-align:center}
+#projectDetailModal .projectDetailNo{font-size:10px!important;letter-spacing:.18em!important;color:#d7b87c!important;font-weight:500!important}
+#projectDetailModal .projectDetailNo::after{display:none!important}
+#projectDetailModal #projectDetailTitle{font:400 clamp(25px,3vw,42px)/1.15 Georgia,serif;margin:8px 0 12px;color:#f3f0e9}
+#projectDetailModal #projectDetailDesc{max-width:790px;margin:0 auto;font-size:15px;line-height:1.6;color:#b4b5b7}
+.galleryDescriptionShort{display:none}
+#projectDetailModal .lenticularScene{height:clamp(250px,48dvh,520px);flex:0 0 auto;position:relative;overflow:hidden;perspective:1200px;isolation:isolate;direction:ltr;touch-action:pan-y;cursor:grab}
+#projectDetailModal .lenticularScene:active{cursor:grabbing}
+#projectDetailModal .lenticularCard{position:absolute;left:50%;top:50%;padding:0;border:1px solid #ffffff20;border-radius:12px;overflow:hidden;background:#0a0b0d;transform:translate(-50%,-50%) translate3d(var(--x,0px),0,var(--z,0px)) rotateY(calc(var(--turn,0deg) + var(--hover-turn,0deg))) scale(var(--scale,1));transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,.61,.36,1),opacity .5s,filter .5s;opacity:.55;filter:brightness(.8);cursor:pointer;box-shadow:0 15px 35px #0005;will-change:transform;user-select:none}
+#projectDetailModal .lenticularCard.isCurrent{opacity:1;filter:none;box-shadow:0 18px 45px #0008}
+#projectDetailModal .lenticularCard,#projectDetailModal .lenticularCard.isCurrent{border:0}
+#projectDetailModal .lenticularCard img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#projectDetailModal .lensRibs,#projectDetailModal .lensShine{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s}
+#projectDetailModal .lensRibs{background:repeating-linear-gradient(90deg,transparent 0 4px,#ffffff18 4px 5px,#00000025 5px 6px);mix-blend-mode:soft-light}
+#projectDetailModal .lensShine{background:linear-gradient(110deg,transparent 20%,#b5d9ec18 38%,#ffffff32 48%,#cfb8881a 57%,transparent 72%);transform:translateX(var(--shine,0%));mix-blend-mode:screen}
+@media(hover:hover){#projectDetailModal .lenticularCard.isCurrent:hover .lensRibs,#projectDetailModal .lenticularCard.isCurrent:hover .lensShine{opacity:.65}}
+#projectDetailModal .galleryControls{display:flex;gap:16px;align-items:center;justify-content:center;padding:8px 30px 0;direction:ltr}
+#projectDetailModal .galleryArrow{flex:0 0 36px;width:36px;height:36px;background:transparent;border:1px solid #ffffff2b;color:#eee;border-radius:50%;cursor:pointer;font:23px/1 Arial}
+#projectDetailModal .galleryArrow:disabled{opacity:.25;cursor:default}
+#projectDetailModal .projectDetailThumbs{display:flex!important;align-items:center;justify-content:flex-start;gap:9px!important;width:max-content!important;max-width:calc(100% - 104px)!important;min-width:0;margin:0!important;padding:5px 2px!important;overflow-x:auto;scrollbar-width:thin;direction:ltr}
+#projectDetailModal .projectDetailThumbs button{flex:0 0 66px;width:66px;height:48px!important;border:1px solid #ffffff30!important;border-bottom:3px solid transparent!important;border-radius:3px;background:#070809!important;opacity:.45!important;transform:none!important}
+#projectDetailModal .projectDetailThumbs button.isActive{opacity:1!important;border-color:#d0ac62!important}
+#projectDetailModal .projectDetailThumbs button:hover{opacity:.85!important}
+#projectDetailModal .galleryFooter{padding:9px 20px 20px;text-align:center}
+#projectImageCounter{font:11px/1.5 Arial,sans-serif;color:#c7b38c;letter-spacing:.15em;direction:ltr}
+#projectGalleryHelp{margin:6px 0 0;font-size:11px;line-height:1.5;color:#8a8e95}
+#projectDetailModal button:focus-visible{outline:2px solid #e4bd6f;outline-offset:3px}
+html[lang=fa] #projectDetailModal .galleryHeading,html[lang=fa] #projectGalleryHelp{direction:rtl}
+html[lang=fa] #projectDetailModal #projectDetailTitle{font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.6}
+@media(max-width:700px){
+ #projectDetailModal .projectDetailWindow{width:calc(100vw - 28px)!important;max-height:calc(100dvh - 48px)!important}
+ #projectDetailModal .galleryHeading{padding:22px 24px 8px}
+ #projectDetailModal .galleryDescriptionFull{display:none}
+ #projectDetailModal .galleryDescriptionShort{display:inline}
+ #projectDetailModal .projectDetailClose{top:9px!important;right:9px!important;width:30px!important;height:30px!important}
+ #projectDetailModal #projectDetailTitle{font-size:26px;margin:8px 0}
+ #projectDetailModal #projectDetailDesc{font-size:13px;line-height:1.55}
+ #projectDetailModal .lenticularScene{height:clamp(240px,43dvh,420px)}
+ #projectDetailModal .galleryControls{gap:8px;padding:5px 12px 0}
+ #projectDetailModal .galleryArrow{width:30px;height:30px;flex-basis:30px}
+ #projectDetailModal .projectDetailThumbs{max-width:calc(100% - 76px)!important;gap:6px!important}
+ #projectDetailModal .projectDetailThumbs button{width:48px;flex-basis:48px;height:38px!important}
+ #projectDetailModal .galleryFooter{padding-bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){#projectDetailModal .lenticularCard{transition:none;--hover-turn:0deg!important}#projectDetailModal .lensRibs,#projectDetailModal .lensShine{display:none}}

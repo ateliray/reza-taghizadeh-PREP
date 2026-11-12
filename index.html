@@ -114,7 +114,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <!-- Edit 77: fix hero frame playback after staged preload -->
 <!-- Edit 65: critical hero frames preload to reduce the short black screen before the animation starts -->
-<link rel="preload" as="image" href="media/hero/mobile/frame_0001.webp" imagesrcset="media/hero/mobile/frame_0001.webp 960w, media/hero/desktop/frame_0001.webp 1280w" imagesizes="100vw" fetchpriority="high"/>
+
 
 <title>Reza Taghizadeh</title>
 <style>
@@ -4336,6 +4336,9 @@ html.initialLoadLock body{
 
 <link rel="stylesheet" href="services-update.css">
 <link rel="stylesheet" href="portfolio-studio-nav.css">
+<link rel="stylesheet" href="redesign.css"/>
+<link rel="stylesheet" href="devices-refined.css"/>
+<link rel="stylesheet" href="project-viewer.css"/>
 </head>
 <body>
 <div id="loader" aria-label="Loading site" aria-live="polite">
@@ -4355,13 +4358,13 @@ html.initialLoadLock body{
 <a data-scroll="" href="#about-name-anchor">About</a>
 <a data-scroll="" href="#projects">Projects</a>
 <a data-scroll="" href="#services">Services</a>
-<a href="rt-studio/" lang="en" aria-label="RT Studio">RT Studio</a>
 <a data-scroll="" href="#contact">Contact</a>
+<a href="rt-studio/" lang="en" aria-label="RT Studio">RT Studio</a>
 <div class="languageSwitch" role="group" aria-label="Language"><button type="button" data-language="en" aria-pressed="true" lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-language="fa" aria-pressed="false" lang="fa">FA</button></div>
 </nav>
 <section aria-label="Hero scroll sequence" id="heroScroll">
 <div id="sticky">
-<img alt="Reza Taghizadeh hero image sequence" id="frame" src="media/hero/mobile/frame_0001.webp" srcset="media/hero/mobile/frame_0001.webp 960w, media/hero/desktop/frame_0001.webp 1280w" sizes="100vw" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='30fps_webP_small/frame_0001.webp'"/>
+<img id="frame" alt="Reza Taghizadeh hero sequence"/>
 <div id="captions">
 <div class="cap word" id="capW1">Concept</div>
 <div class="cap word" id="capW2">Design</div>
@@ -4415,88 +4418,27 @@ html.initialLoadLock body{
 </div>
 </div>
 </section>
-<section class="motherSection" id="projects">
-<div class="motherInner">
-<div class="projectsHead">
+<section class="motherSection" id="projects"><div class="dollySticky"><div class="projectsHead">
 <div class="projectsHeadLeft">
 <div class="sectionEyebrow sectionEyebrowProjects">Selected Projects</div>
 <h2 class="motherTitle projectsTitle">Different scales,<br/>one complete practice.</h2>
 </div>
 <p class="motherLead projectsLead">From facades and lobbies to villas, interiors and commercial spaces, these projects show the range of work I have handled across different scales, combining design vision, construction awareness and the ability to turn complex ideas into buildable results.</p>
 </div>
-<div class="projectStrip projectsStripTight projectStripUpdated">
-<article class="projectTile projectTileInteractive" data-project="lotus" tabindex="0" role="button" aria-label="Open Lotus Hotel project">
-  <img src="portfolio_assets_73/asset_004.webp" alt="Lotus Hotel project cover" loading="lazy" />
-  <div class="tileContent">
-    <div class="tileNo">01 / Facade</div>
-    <h3 class="tileTitle">Lotus Hotel</h3>
-    <div class="tileMeta">Neoclassical high-rise facade</div>
-    <p class="tileDesc">Layered stone cladding, arched glazing and vertical lighting give the facade a strong urban presence. Interior spaces continue the same formal language through lobby, restaurant and banquet areas.</p>
-    <span class="tileView">View Project</span>
-  </div>
-</article>
-<article class="projectTile projectTileInteractive" data-project="zafaraniyeh" tabindex="0" role="button" aria-label="Open Zafaraniyeh project">
-  <img src="portfolio_assets_73/asset_005.webp" alt="Zafaraniyeh project cover" loading="lazy" />
-  <div class="tileContent">
-    <div class="tileNo">02 / Lobby</div>
-    <h3 class="tileTitle">Zafaraniyeh</h3>
-    <div class="tileMeta">Luxury residential lobby</div>
-    <p class="tileDesc">A polished lobby design shaped by dark stone, vertical lighting and controlled material contrast. The space works as a refined threshold between the city and the private residential interior.</p>
-    <span class="tileView">View Project</span>
-  </div>
-</article>
-<article class="projectTile projectTileInteractive" data-project="oak-villa" tabindex="0" role="button" aria-label="Open Oak Villa project">
-  <img src="portfolio_assets_73/asset_006.webp" alt="Oak Villa project cover" loading="lazy" />
-  <div class="tileContent">
-    <div class="tileNo">03 / Signature Villa</div>
-    <h3 class="tileTitle">Oak Villa</h3>
-    <div class="tileMeta">Singular, down to the detail</div>
-    <p class="tileDesc">A signature private villa where architecture, interior, execution and presentation were handled as one complete work. Glass, light and custom-built details turn the house into a fully designed living experience.</p>
-    <span class="tileView">View Project</span>
-  </div>
-</article>
-<article class="projectTile projectTileInteractive" data-project="classical-luxury-villa" tabindex="0" role="button" aria-label="Open Classical Luxury Villa project">
-  <img src="portfolio_assets_73/asset_007.webp" alt="Classical Luxury Villa project cover" loading="lazy" />
-  <div class="tileContent">
-    <div class="tileNo">04 / Interior</div>
-    <h3 class="tileTitle">Classical Luxury Villa</h3>
-    <div class="tileMeta">Ornamental residential interior</div>
-    <p class="tileDesc">A classical luxury interior built around symmetry, carved details and layered lighting. From salon to staircase and private rooms, every space continues one coherent ornamental language.</p>
-    <span class="tileView">View Project</span>
-  </div>
-</article>
-<article class="projectTile projectTileInteractive" data-project="zand-shiraz" tabindex="0" role="button" aria-label="Open Zand Shiraz project">
-  <img src="portfolio_assets_73/asset_008.webp" alt="Zand Shiraz project cover" loading="lazy" />
-  <div class="tileContent">
-    <div class="tileNo">05 / Mall</div>
-    <h3 class="tileTitle">Zand Shiraz</h3>
-    <div class="tileMeta">Multi-level retail atrium</div>
-    <p class="tileDesc">A commercial atrium organized around vertical circulation, long sightlines and bright public movement. The design uses layered floors, glass edges and central palms to make the retail environment open and readable.</p>
-    <span class="tileView">View Project</span>
-  </div>
-</article>
-</div>
-</section>
+<div class="dollyStage" id="dollyStage" aria-label="Selected projects gallery"></div><div class="dollyFooter"><span id="dollyCounter"></span><nav class="dollyNav" id="dollyNav" aria-label="Choose project"></nav></div></div></section>
 
 
 <!-- ===== Edit 60: Project detail gallery modal ===== -->
 <div class="projectDetailModal" id="projectDetailModal" aria-hidden="true">
-  <div class="projectDetailBackdrop" data-project-close></div>
-  <div class="projectDetailWindow" role="dialog" aria-modal="true" aria-label="Project detail">
-    <button class="projectDetailClose" type="button" aria-label="Close project detail" data-project-close>×</button>
-    <div class="projectDetailMedia">
-      <img class="projectDetailMain" id="projectDetailMain" alt="" />
-      <div class="projectDetailThumbs" id="projectDetailThumbs"></div>
-    </div>
-    <div class="projectDetailCopy">
-      <div class="projectDetailNo" id="projectDetailNo"></div>
-      <h3 id="projectDetailTitle"></h3>
-      <p id="projectDetailDesc"></p>
-      <div class="projectDetailHint">Click outside to return to the portfolio.</div>
-    </div>
-  </div>
+ <div class="projectDetailBackdrop" data-project-close></div>
+ <div class="projectDetailWindow" role="dialog" aria-modal="true" aria-labelledby="projectDetailTitle" aria-describedby="projectDetailDesc">
+  <button class="projectDetailClose" type="button" aria-label="Close project gallery" data-project-close>×</button>
+  <header class="galleryHeading"><div class="projectDetailNo" id="projectDetailNo"></div><h3 id="projectDetailTitle"></h3><p id="projectDetailDesc"></p></header>
+  <div class="lenticularScene" id="projectCarousel" role="group" aria-label="Project images"></div>
+  <div class="galleryControls"><button class="galleryArrow" id="projectPrev" type="button" aria-label="Previous image">‹</button><div class="projectDetailThumbs" id="projectDetailThumbs"></div><button class="galleryArrow" id="projectNext" type="button" aria-label="Next image">›</button></div>
+  <footer class="galleryFooter"><div id="projectImageCounter" aria-live="polite"></div><p id="projectGalleryHelp"></p></footer>
+ </div>
 </div>
-<script type="application/json" id="projectDataJson">[{"key": "lotus", "no": "01 / Facade", "title": "Lotus Hotel", "meta": "Neoclassical high-rise facade", "desc": "Layered stone cladding, arched glazing and vertical lighting give the facade a strong urban presence. Interior spaces continue the same formal language through lobby, restaurant and banquet areas.", "cover": "portfolio_assets_73/asset_009.webp", "images": ["portfolio_assets_73/asset_010.webp", "portfolio_assets_73/asset_011.webp", "portfolio_assets_73/asset_012.jpg"]}, {"key": "zafaraniyeh", "no": "02 / Lobby", "title": "Zafaraniyeh", "meta": "Luxury residential lobby", "desc": "A polished lobby design shaped by dark stone, vertical lighting and controlled material contrast. The space works as a refined threshold between the city and the private residential interior.", "cover": "portfolio_assets_73/asset_013.webp", "images": ["portfolio_assets_73/asset_014.webp", "portfolio_assets_73/asset_015.webp", "portfolio_assets_73/asset_016.webp", "portfolio_assets_73/asset_017.webp"]}, {"key": "oak-villa", "no": "03 / Signature Villa", "title": "Oak Villa", "meta": "Singular, down to the detail", "desc": "A signature private villa where architecture, interior, execution and presentation were handled as one complete work. Glass, light and custom-built details turn the house into a fully designed living experience.", "cover": "portfolio_assets_73/asset_018.webp", "images": ["portfolio_assets_73/asset_019.webp", "portfolio_assets_73/asset_020.webp", "portfolio_assets_73/asset_021.webp", "portfolio_assets_73/asset_022.webp", "portfolio_assets_73/asset_023.webp"]}, {"key": "classical-luxury-villa", "no": "04 / Interior", "title": "Classical Luxury Villa", "meta": "Ornamental residential interior", "desc": "A classical luxury interior built around symmetry, carved details and layered lighting. From salon to staircase and private rooms, every space continues one coherent ornamental language.", "cover": "portfolio_assets_73/asset_024.webp", "images": ["portfolio_assets_73/asset_025.webp", "portfolio_assets_73/asset_026.webp", "portfolio_assets_73/asset_027.webp", "portfolio_assets_73/asset_028.webp", "portfolio_assets_73/asset_029.webp"]}, {"key": "zand-shiraz", "no": "05 / Mall", "title": "Zand Shiraz", "meta": "Multi-level retail atrium", "desc": "A commercial atrium organized around vertical circulation, long sightlines and bright public movement. The design uses layered floors, glass edges and central palms to make the retail environment open and readable.", "cover": "portfolio_assets_73/asset_030.webp", "images": ["portfolio_assets_73/asset_031.webp", "portfolio_assets_73/asset_032.webp", "portfolio_assets_73/asset_033.webp", "portfolio_assets_73/asset_034.webp"]}]</script>
 
 <section class="motherSection" id="services">
 <div class="motherInner">
@@ -4516,7 +4458,7 @@ html.initialLoadLock body{
   <div class="hnIntro">
     <div class="hnBrandRow">
       <div class="hnBrand"><img src="assets/homeneshan-logo.svg" alt="HomeNeshan" width="78" height="54"><span>HomeNeshan / Presentation Platform</span></div>
-      <a class="hnVisit" href="https://ateliray.github.io/HomeNeshan/" target="_blank" rel="noopener noreferrer"><img src="assets/homeneshan-logo.svg" width="36" height="26" alt=""><span>Visit HomeNeshan</span><span aria-hidden="true">→</span></a>
+      <a class="hnVisit" href="https://homeneshan.com/" target="_blank" rel="noopener noreferrer"><img src="assets/homeneshan-logo.svg" width="36" height="26" alt=""><span>Visit HomeNeshan</span><span aria-hidden="true">→</span></a>
     </div>
     <h2 id="hnHeading">One platform. The most complete way to present buildings.</h2>
     <p class="hnFounder">Founded by Reza Taghizadeh</p>
@@ -4537,14 +4479,14 @@ html.initialLoadLock body{
       </ul>
     </div>
   </div>
-  <div class="hnShowcase">
+  <div class="hnShowcase" id="hnDevices">
     <div class="hnProject hnProjectParadise">
-      <div class="hnProjectCopy"><h3>Paradise</h3><a class="hnExplore" data-homeneshan-project="paradise" href="https://ateliray.github.io/paradise-farmaniye-sonbol/paradise.html"><span>Start tour</span></a><p>A project in design development.</p></div>
-      <a class="hnPhoneLink" data-homeneshan-project="paradise" href="https://ateliray.github.io/paradise-farmaniye-sonbol/paradise.html" aria-label="Explore Paradise"><img class="hnPhone" src="assets/paradise-phone.svg" alt="Original Paradise Web App phone mockup" loading="lazy"></a>
+      <div class="hnProjectCopy"><h3>Paradise</h3><a class="hnExplore" data-homeneshan-project="paradise" data-homeneshan-direct href="https://homeneshan.com/p/b94a7ead-fe90-4f31-8e20-b031cfa7fd8e"><span>Start tour</span></a><p>A project in design development.</p></div>
+      <a class="hnPhoneLink" data-homeneshan-project="paradise" data-homeneshan-direct href="https://homeneshan.com/p/b94a7ead-fe90-4f31-8e20-b031cfa7fd8e" aria-label="Explore Paradise"><span class="hnDevice"><span class="hnDeviceScreen"><span class="hnStatus" aria-hidden="true"><span class="hnStatusTime">9:41</span><span class="hnStatusIcons"><svg viewBox="0 0 18 12"><path d="M1 9h2v3H1zm4-3h2v6H5zm4-3h2v9H9zm4-3h2v12h-2z" fill="currentColor"/></svg><svg viewBox="0 0 18 13"><path d="M1.5 4a11 11 0 0 1 15 0M4.2 7a7 7 0 0 1 9.6 0M7 9.8a3 3 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="12" r="1" fill="currentColor"/></svg><svg viewBox="0 0 28 13"><rect x=".7" y="1" width="23" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="3" y="3.2" width="18.3" height="6.6" rx="1" fill="currentColor"/><path d="M25 4.5h1.8v4H25z" fill="currentColor"/></svg></span></span><img class="hnAppScreen" src="assets/paradise-screen.png" alt="Paradise virtual tour interface" loading="lazy"/></span></span></a>
     </div>
     <div class="hnProject hnProjectOak">
-      <a class="hnPhoneLink" data-homeneshan-project="oak-villa" href="https://ateliray.github.io/oak-villa/oakvilla.html" aria-label="Explore Oak Villa"><img class="hnPhone" src="assets/oak-phone.svg" alt="Original Oak Villa Web App phone mockup" loading="lazy"></a>
-      <div class="hnProjectCopy"><h3>Oak Villa</h3><a class="hnExplore" data-homeneshan-project="oak-villa" href="https://ateliray.github.io/oak-villa/oakvilla.html"><span>Start tour</span></a><p>Built project.</p></div>
+      <a class="hnPhoneLink" data-homeneshan-project="oak-villa" data-homeneshan-direct href="https://homeneshan.com/p/dfc45c75-dd55-42b9-bd09-84d43457d7b9" aria-label="Explore Oak Villa"><span class="hnDevice"><span class="hnDeviceScreen"><span class="hnStatus" aria-hidden="true"><span class="hnStatusTime">9:41</span><span class="hnStatusIcons"><svg viewBox="0 0 18 12"><path d="M1 9h2v3H1zm4-3h2v6H5zm4-3h2v9H9zm4-3h2v12h-2z" fill="currentColor"/></svg><svg viewBox="0 0 18 13"><path d="M1.5 4a11 11 0 0 1 15 0M4.2 7a7 7 0 0 1 9.6 0M7 9.8a3 3 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="12" r="1" fill="currentColor"/></svg><svg viewBox="0 0 28 13"><rect x=".7" y="1" width="23" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="3" y="3.2" width="18.3" height="6.6" rx="1" fill="currentColor"/><path d="M25 4.5h1.8v4H25z" fill="currentColor"/></svg></span></span><img class="hnAppScreen" src="assets/oak-screen.png" alt="Oak Villa virtual tour interface" loading="lazy"/></span></span></a>
+      <div class="hnProjectCopy"><h3>Oak Villa</h3><a class="hnExplore" data-homeneshan-project="oak-villa" data-homeneshan-direct href="https://homeneshan.com/p/dfc45c75-dd55-42b9-bd09-84d43457d7b9"><span>Start tour</span></a><p>Built project.</p></div>
     </div>
   </div>
   <p class="hnShare">Share the direct project link on your website or social media, or view the project directly on HomeNeshan.</p>
@@ -4592,9 +4534,13 @@ html.initialLoadLock body{
 </section>
 </main>
 <script src="portfolio-media-loader.js"></script>
-<script src="hero-sequence.js"></script>
+<script src="hero-config.js"></script>
+<script src="hero-new.js"></script>
+<script src="hero-motion.js"></script>
+<script src="hero-scroll.js"></script>
+<script src="scroll-qa.js"></script>
 <script>
-  const TOTAL = 750;
+  const TOTAL = window.HERO_CONFIG.count;
   const PAD = 4;
   const DIR = "30fps_webP_small/"; // Edit 55: compressed WebP frame folder
   const EXT = ".webp";
@@ -4612,33 +4558,10 @@ html.initialLoadLock body{
 
   const pad = n => String(n).padStart(PAD,'0');
   const srcFor = n => DIR + 'frame_' + pad(n) + EXT;
-  const heroSmall = matchMedia('(max-width: 900px)').matches;
-  const heroVariant = heroSmall ? 'mobile' : 'desktop';
-  const heroMode = new URLSearchParams(location.search).get('heroRenderer') === 'canvas' ? 'canvas' : 'img';
-  const heroAPI = window.RTHero || {create: () => ({plan(){}, nearest(){return null;}}), createRenderer: () => ({draw(){}})};
-  const heroRenderer = heroAPI.createRenderer(frameEl, {mode: heroMode});
-  let initialLoaderHidden = false;
-  function hideInitialLoader(){
-    if(initialLoaderHidden) return;
-    initialLoaderHidden = true;
-    document.documentElement.classList.remove('initialLoadLock');
-    if(loaderProgress) loaderProgress.style.width = '100%';
-    if(loaderEl) loaderEl.classList.add('loaderDone');
-  }
-  const heroMedia = heroAPI.create({
-    total: TOTAL,
-    srcFor: n => 'media/hero/' + heroVariant + '/frame_' + pad(n) + EXT,
-    originalFor: srcFor,
-    frameBytes: heroSmall ? 960 * 540 * 4 : 1280 * 720 * 4,
-    byteBudget: (heroSmall ? 32 : 64) * 1024 * 1024,
-    saveData: !!navigator.connection?.saveData,
-    onReady: hideInitialLoader
-  });
-  setTimeout(hideInitialLoader, 4000);
   window.RTMediaLoader?.watchPageImages(document);
   let lastHeroTick = performance.now(), lastHeroInput = performance.now(), previousHeroTarget = 1;
 
-  let progress = 0, rawTarget = 1, smoothTarget = 1, current = 1, lastShown = 0, capProgress = 0;
+  let progress = 0, rawTarget = 1, smoothTarget = 1, current = 1, currentFloat = 1, lastShown = 0, capProgress = 0;
 
   // Standard-feel motion settings
   // Lower values = softer / slower inertia. Higher values = sharper / faster response.
@@ -4647,12 +4570,57 @@ html.initialLoadLock body{
   const TEXT_INERTIA  = 0.075;
   const AUTO_SCROLL_DURATION = 1800;
 
+  let heroScrollControlled=false;
+  let lastHeroScrollY=null;
+  let heroScrollAnchor={frame:1,y:0,direction:1};
+  let navigationFrame=0,navigationActive=false;
+  function cancelNavigation(){cancelAnimationFrame(navigationFrame);navigationActive=false;}
+  window.PortfolioNavigation={get active(){return navigationActive;},cancel:cancelNavigation};
+  window.addEventListener('wheel',cancelNavigation,{passive:true,capture:true});
+  window.addEventListener('touchstart',cancelNavigation,{passive:true,capture:true});
+  const heroMotion=new window.HeroMotion(TOTAL);
+  function releaseHeroScroll(){
+    heroScrollControlled=false;
+    heroMotion.reset(currentFloat);
+  }
+  function sizeHeroOverlap(){
+    const overlap=innerHeight*.7;
+    document.documentElement.style.setProperty('--hero-overlap',overlap+'px');
+    const travel=Math.max(1,heroScroll.offsetHeight-innerHeight);
+    heroScroll.dataset.transition=JSON.stringify({overlapPx:overlap,coveredAtLastFrame:.7,leadFrames:Math.ceil(overlap/travel*(TOTAL-1)),entryFrame:1+(1-overlap/travel)*(TOTAL-1)});
+  }
+  sizeHeroOverlap();window.addEventListener('resize',sizeHeroOverlap,{passive:true});
+  function heroWheel(delta,event){
+    if(event.defaultPrevented||!delta)return;
+    if(document.documentElement.dataset.heroReady!=='true'||document.documentElement.classList.contains('projectModalOpen'))return;
+    const rect=heroScroll.getBoundingClientRect(),distance=heroScroll.offsetHeight-innerHeight;
+    if(rect.top>1||rect.bottom<innerHeight-1){releaseHeroScroll();return;}
+    // Pixel rounding must not recapture native scrolling at either endpoint.
+    const edgeTolerance=(TOTAL-1)/Math.max(1,distance)*1.5;
+    if((delta<0&&currentFloat<=1+edgeTolerance)||(delta>0&&currentFloat>=TOTAL-edgeTolerance)){
+      rawTarget=delta>0?TOTAL:1;
+      releaseHeroScroll();return;
+    }
+    event.preventDefault();
+    if(!heroScrollControlled||Math.sign(delta)!==heroScrollAnchor.direction){
+      heroMotion.reset(currentFloat);
+      heroScrollAnchor={frame:currentFloat,y:scrollY,direction:Math.sign(delta)};
+    }
+    heroScrollControlled=true;
+    heroMotion.pulse(delta/distance*(TOTAL-1),performance.now(),currentFloat);
+  }
+  window.addEventListener('wheel',e=>{if(!e.ctrlKey)heroWheel(e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1),e);},{passive:false});
+  let heroTouchY=0;
+  window.addEventListener('touchstart',e=>{heroTouchY=e.touches[0].clientY;},{passive:true});
+  window.addEventListener('touchmove',e=>{const y=e.touches[0].clientY;heroWheel((heroTouchY-y)*1.5,e);heroTouchY=y;},{passive:false});
   function readScroll(){
     const rect = heroScroll.getBoundingClientRect();
     const scrollable = Math.max(1, heroScroll.offsetHeight - window.innerHeight);
     progress = Math.min(1, Math.max(0, -rect.top / scrollable));
-    rawTarget = 1 + progress * (TOTAL - 1);
-    document.body.classList.toggle('afterHero', progress > .985 || rect.bottom < window.innerHeight * .5);
+    // A delayed scroll event from our own RAF must not remap the frame after
+    // coasting ends; only a new native page movement takes over that target.
+    if(!heroScrollControlled&&(lastHeroScrollY===null||Math.abs(scrollY-lastHeroScrollY)>1))rawTarget = 1 + progress * (TOTAL - 1);
+    document.body.classList.toggle('afterHero', progress > 1 - (innerHeight * .7 / scrollable) || rect.bottom < window.innerHeight * .5);
     document.body.classList.toggle('navSolid', window.scrollY > window.innerHeight * .45);
   }
 
@@ -4730,35 +4698,41 @@ html.initialLoadLock body{
   }
 
   function render(){
-    const now = performance.now();
-    const elapsed = Math.min(50, now - lastHeroTick);
-    lastHeroTick = now;
-    if(Math.abs(rawTarget - previousHeroTarget) > .01){ lastHeroInput = now; previousHeroTarget = rawTarget; }
-    const step = factor => 1 - Math.pow(1 - factor, elapsed / (1000 / 60));
-    smoothTarget += (rawTarget - smoothTarget) * step(FRAME_INERTIA);
-    current += (smoothTarget - current) * step(FRAME_FOLLOW);
-    capProgress += (progress - capProgress) * step(TEXT_INERTIA);
-    updateCaptions();
-    const show = Math.max(1, Math.min(TOTAL, Math.round(current)));
-    const rect = heroScroll.getBoundingClientRect();
-    const active = document.visibilityState !== 'hidden' && rect.bottom > 0 && rect.top < window.innerHeight;
-    const moving = now - lastHeroInput < 650 || Math.abs(rawTarget - current) > .5;
-    heroMedia.plan(show, {active, moving});
-    if(active) heroRenderer.draw(heroMedia.nearest(show));
+    const rect=heroScroll.getBoundingClientRect();
+    const active=document.visibilityState!=='hidden'&&rect.bottom>0&&rect.top<innerHeight;
+    const now=performance.now();
+    const motion=heroScrollControlled?heroMotion.sample(now,currentFloat):null;
+    if(motion)rawTarget=motion.position;
+    const state=window.HeroSequence.tick(rawTarget,now,active);
+    frameEl.dataset.motion=JSON.stringify({speed:motion?.speed||0,moving:motion?.moving||false,settleMs:1500});
+    current=state.shown;currentFloat=state.position;capProgress=(currentFloat-1)/(TOTAL-1);
+    if(heroScrollControlled&&state.ready){
+      const top=scrollY+heroScroll.getBoundingClientRect().top;
+      const y=window.heroScrollPosition({frame:currentFloat,anchorFrame:heroScrollAnchor.frame,anchorY:heroScrollAnchor.y,top,travel:heroScroll.offsetHeight-innerHeight,count:TOTAL,direction:heroScrollAnchor.direction});
+      window.scrollTo({top:y,left:scrollX,behavior:'instant'});
+      lastHeroScrollY=scrollY;
+      const reachedEdge=(currentFloat>=TOTAL&&motion.speed>=0)||(currentFloat<=1&&motion.speed<=0);
+      // Hand over immediately, even when the 1.5s coast has time remaining.
+      // Otherwise native wheel movement gets pulled back by the next RAF.
+      if(reachedEdge||(!motion.moving&&Math.abs(rawTarget-currentFloat)<.0001))releaseHeroScroll();
+    }
+    const scrollProgress=progress;progress=capProgress;updateCaptions();progress=scrollProgress;
     requestAnimationFrame(render);
   }
-
   function easeInOutCubic(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
   function rampScrollTo(targetY, duration=AUTO_SCROLL_DURATION){
+    cancelNavigation();navigationActive=true;
+    lastHeroScrollY=null;
+    heroScrollControlled=false;heroMotion.reset(currentFloat);
     const startY = window.scrollY;
     const dist = targetY - startY;
     const startTime = performance.now();
     function step(now){
       const t = Math.min(1, (now - startTime) / duration);
       window.scrollTo(0, startY + dist * easeInOutCubic(t));
-      if(t < 1) requestAnimationFrame(step);
+      if(t < 1) navigationFrame=requestAnimationFrame(step);else navigationActive=false;
     }
-    requestAnimationFrame(step);
+    navigationFrame=requestAnimationFrame(step);
   }
 
   document.querySelectorAll('[data-scroll]').forEach(link => {
@@ -4781,7 +4755,7 @@ html.initialLoadLock body{
 
       const el = document.querySelector(href);
       if(!el) return;
-      const y = window.scrollY + el.getBoundingClientRect().top + Math.min(24, window.innerHeight * .025);
+      const y = window.scrollY + el.getBoundingClientRect().top + (href === '#projects' ? 0 : Math.min(24, window.innerHeight * .025));
       rampScrollTo(Math.max(0,y), AUTO_SCROLL_DURATION);
     });
   });
@@ -4894,73 +4868,12 @@ html.initialLoadLock body{
 </script>
 
 
-<script>
-(function(){
-  const modal = document.getElementById('projectDetailModal');
-  const dataEl = document.getElementById('projectDataJson');
-  if(!modal || !dataEl) return;
-  const projects = JSON.parse(dataEl.textContent || '[]');
-  const byKey = Object.fromEntries(projects.map(p => [p.key, p]));
-  const main = document.getElementById('projectDetailMain');
-  const thumbs = document.getElementById('projectDetailThumbs');
-  const no = document.getElementById('projectDetailNo');
-  const title = document.getElementById('projectDetailTitle');
-  const desc = document.getElementById('projectDetailDesc');
-
-  function setImage(src, index){
-    main.src = src;
-    main.alt = title.textContent + ' image ' + (index + 1);
-    thumbs.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('isActive', i===index));
-  }
-
-  function openProject(key){
-    const p = byKey[key];
-    if(!p) return;
-    no.textContent = p.no;
-    title.textContent = p.title;
-    desc.textContent = p.desc;
-    thumbs.innerHTML = '';
-    (p.images || [p.cover]).forEach((src, i)=>{
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.setAttribute('aria-label', 'View image ' + (i+1));
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = '';
-      btn.appendChild(img);
-      btn.addEventListener('click', ()=>setImage(src, i));
-      thumbs.appendChild(btn);
-    });
-    setImage((p.images && p.images[0]) || p.cover, 0);
-    modal.classList.add('isOpen');
-    modal.setAttribute('aria-hidden','false');
-    document.documentElement.classList.add('projectModalOpen');
-  }
-
-  function closeProject(){
-    modal.classList.remove('isOpen');
-    modal.setAttribute('aria-hidden','true');
-    document.documentElement.classList.remove('projectModalOpen');
-  }
-
-  document.querySelectorAll('#projects .projectTileInteractive').forEach(tile=>{
-    tile.addEventListener('click', ()=>openProject(tile.dataset.project));
-    tile.addEventListener('keydown', (e)=>{
-      if(e.key === 'Enter' || e.key === ' '){
-        e.preventDefault();
-        openProject(tile.dataset.project);
-      }
-    });
-  });
-
-  modal.querySelectorAll('[data-project-close]').forEach(el=>el.addEventListener('click', closeProject));
-  document.addEventListener('keydown', (e)=>{
-    if(e.key === 'Escape' && modal.classList.contains('isOpen')) closeProject();
-  });
-})();
-</script>
+<script src="projects-scroll.js"></script>
+<script src="project-viewer.js"></script>
+<script src="projects-dolly.js"></script>
 
 <script src="portfolio-language.js"></script>
 <script src="homeneshan-embed.js"></script>
+<script src="devices.js"></script>
 </body>
 </html>

@@ -1,0 +1,108 @@
+[
+  {
+    "key": "lotus",
+    "no": "01 / Facade",
+    "title": "Lotus Hotel",
+    "meta": "Neoclassical high-rise facade",
+    "desc": "Layered stone cladding, arched glazing and vertical lighting give the facade a strong urban presence. Interior spaces continue the same formal language through lobby, restaurant and banquet areas.",
+    "cover": "portfolio_assets_73/asset_009.webp",
+    "images": [
+      "portfolio_assets_73/asset_010.webp",
+      "portfolio_assets_73/asset_011.webp",
+      "portfolio_assets_73/asset_012.jpg"
+    ],
+    "tileCover": "portfolio_assets_73/asset_004.webp",
+    "fa": {
+      "title": "هتل لوتوس",
+      "meta": "نمای نئوکلاسیک ساختمان بلندمرتبه",
+      "desc": "پوشش سنگی لایه‌لایه، پنجره‌های قوسی و نورپردازی عمودی، حضوری شاخص در شهر به این نما می‌بخشند. همین زبان فرمی در لابی، رستوران و تالارهای پذیرایی ادامه پیدا می‌کند.",
+      "no": "۰۱ / نما"
+    }
+  },
+  {
+    "key": "zafaraniyeh",
+    "no": "02 / Lobby",
+    "title": "Zafaraniyeh",
+    "meta": "Luxury residential lobby",
+    "desc": "A polished lobby design shaped by dark stone, vertical lighting and controlled material contrast. The space works as a refined threshold between the city and the private residential interior.",
+    "cover": "portfolio_assets_73/asset_013.webp",
+    "images": [
+      "portfolio_assets_73/asset_014.webp",
+      "portfolio_assets_73/asset_015.webp",
+      "portfolio_assets_73/asset_016.webp",
+      "portfolio_assets_73/asset_017.webp"
+    ],
+    "tileCover": "portfolio_assets_73/asset_005.webp",
+    "fa": {
+      "title": "زعفرانیه",
+      "meta": "لابی مسکونی لوکس",
+      "desc": "طراحی لابی با سنگ تیره، نورپردازی عمودی و تضاد سنجیده مصالح شکل گرفته است. این فضا آستانه‌ای ظریف میان شهر و فضای خصوصی سکونت ایجاد می‌کند.",
+      "no": "۰۲ / لابی"
+    }
+  },
+  {
+    "key": "oak-villa",
+    "no": "03 / Signature Villa",
+    "title": "Oak Villa",
+    "meta": "Singular, down to the detail",
+    "desc": "A signature private villa where architecture, interior, execution and presentation were handled as one complete work. Glass, light and custom-built details turn the house into a fully designed living experience.",
+    "cover": "portfolio_assets_73/asset_018.webp",
+    "images": [
+      "portfolio_assets_73/asset_019.webp",
+      "portfolio_assets_73/asset_020.webp",
+      "portfolio_assets_73/asset_021.webp",
+      "portfolio_assets_73/asset_022.webp",
+      "portfolio_assets_73/asset_023.webp"
+    ],
+    "tileCover": "portfolio_assets_73/asset_006.webp",
+    "fa": {
+      "title": "اوک ویلا",
+      "meta": "منحصربه‌فرد، تا کوچک‌ترین جزئیات",
+      "desc": "ویلایی خصوصی و شاخص که معماری، طراحی داخلی، اجرا و ارائه آن به‌عنوان اثری یکپارچه انجام شده است. شیشه، نور و جزئیات اختصاصی، خانه را به تجربه‌ای کامل از زندگی در فضایی طراحی‌شده تبدیل می‌کنند.",
+      "no": "۰۳ / ویلای شاخص"
+    }
+  },
+  {
+    "key": "classical-luxury-villa",
+    "no": "04 / Interior",
+    "title": "Classical Luxury Villa",
+    "meta": "Ornamental residential interior",
+    "desc": "A classical luxury interior built around symmetry, carved details and layered lighting. From salon to staircase and private rooms, every space continues one coherent ornamental language.",
+    "cover": "portfolio_assets_73/asset_024.webp",
+    "images": [
+      "portfolio_assets_73/asset_025.webp",
+      "portfolio_assets_73/asset_026.webp",
+      "portfolio_assets_73/asset_027.webp",
+      "portfolio_assets_73/asset_028.webp",
+      "portfolio_assets_73/asset_029.webp"
+    ],
+    "tileCover": "portfolio_assets_73/asset_007.webp",
+    "fa": {
+      "title": "ویلای لوکس کلاسیک",
+      "meta": "فضای داخلی مسکونی با تزئینات کلاسیک",
+      "desc": "فضای داخلی لوکس کلاسیک بر پایه تقارن، جزئیات حجاری‌شده و نورپردازی لایه‌ای شکل گرفته است. از سالن تا راه‌پله و اتاق‌های خصوصی، همه فضاها یک زبان تزئینی منسجم را ادامه می‌دهند.",
+      "no": "۰۴ / طراحی داخلی"
+    }
+  },
+  {
+    "key": "zand-shiraz",
+    "no": "05 / Mall",
+    "title": "Zand Shiraz",
+    "meta": "Multi-level retail atrium",
+    "desc": "A commercial atrium organized around vertical circulation, long sightlines and bright public movement. The design uses layered floors, glass edges and central palms to make the retail environment open and readable.",
+    "cover": "portfolio_assets_73/asset_030.webp",
+    "images": [
+      "portfolio_assets_73/asset_031.webp",
+      "portfolio_assets_73/asset_032.webp",
+      "portfolio_assets_73/asset_033.webp",
+      "portfolio_assets_73/asset_034.webp"
+    ],
+    "tileCover": "portfolio_assets_73/asset_008.webp",
+    "fa": {
+      "title": "زند شیراز",
+      "meta": "آتریوم چندطبقه تجاری",
+      "desc": "آتریومی تجاری که بر پایه ارتباط عمودی، دیدهای طولانی و مسیرهای عمومی روشن سازمان یافته است. طبقات لایه‌لایه، لبه‌های شیشه‌ای و نخل‌های مرکزی، محیط تجاری را باز و خوانا می‌کنند.",
+      "no": "۰۵ / مرکز خرید"
+    }
+  }
+]

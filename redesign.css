@@ -1,0 +1,80 @@
+/* Only the requested hero and Selected Projects are overridden. */
+#heroScroll{height:480svh!important}
+#heroScroll #captions .cap.word{top:28%!important}
+.motherWrap{margin-top:calc(-1 * var(--hero-overlap,70svh))!important}
+#frame{display:none!important}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#sticky::after{background:linear-gradient(180deg,rgba(0,0,0,.16),transparent 30%,transparent 70%,rgba(0,0,0,.18))!important}
+html[data-hero-variant="mobile"] #heroCanvas,html[data-hero-variant="tablet"] #heroCanvas{object-fit:cover;object-position:left center}
+#loader .loaderBg{background-image:none!important;background:#080a0e!important}
+#loader .loaderText{max-width:280px;line-height:1.8}
+#projects{padding:0!important;position:relative;background:#303030!important;color:#f5f2ed!important;overflow:visible!important;min-height:100svh}
+#projects .dollySticky{position:relative;top:0;width:100%;height:100svh;min-height:720px;overflow:hidden;padding:90px 5vw 22px;box-sizing:border-box}
+#projects .projectsHead{position:relative;z-index:3;display:flex!important;align-items:flex-start;justify-content:space-between;gap:32px;max-width:1460px;margin:0 auto!important;pointer-events:none}
+#projects .sectionEyebrowProjects{color:#d8b46d!important;font-size:12px!important;letter-spacing:.26em!important}
+#projects .projectsTitle{color:#f2eee6!important;font-size:clamp(26px,3.1vw,48px)!important;line-height:1.06!important;margin:10px 0 0!important;max-width:530px!important}
+#projects .projectsLead{color:#aba9a4!important;font-size:14px!important;line-height:1.7!important;max-width:450px!important;margin:6px 0 0!important}
+#projects .dollyStage{position:absolute;inset:220px 0 40px;perspective:1000px;perspective-origin:50% 50%;overflow:hidden;isolation:isolate}
+#projects .dollyCard{position:absolute;left:50%;top:50%;width:clamp(230px,25vw,390px);aspect-ratio:.8;max-height:64svh;transform-style:preserve-3d;will-change:transform,opacity;cursor:pointer;border:1px solid #d2b47855;border-radius:4px;overflow:hidden;background:#15171b;padding:0;text-align:left;color:#fff;box-shadow:0 24px 60px #0007;transition:none}
+#projects .dollyCard img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .35s}
+#projects .dollyCard:hover img,#projects .dollyCard:focus-visible img{filter:grayscale(0)}
+#projects .dollyCard:focus-visible{outline:3px solid #e3bb70;outline-offset:4px}
+#projects .dollyCopy{position:absolute;inset:auto 0 0;padding:70px 24px 24px;background:linear-gradient(transparent,#080a0ce8);text-shadow:0 2px 10px #0008;pointer-events:none}
+#projects .dollyNo{font:10px/1.4 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#dfd8cb}
+#projects .dollyTitle{font-family:Georgia,serif;font-size:clamp(23px,2.5vw,39px);font-weight:400;line-height:1.06;margin:9px 0}
+#projects .dollyMeta{font-size:12px;line-height:1.45;color:#d2d0cc}
+#projects .dollyView{display:inline-block;border-top:1px solid #b69558;padding-top:9px;margin-top:16px;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+#projects .dollyFooter{position:absolute;z-index:4;bottom:24px;left:5vw;right:calc(5vw + 56px);display:flex;align-items:center;justify-content:space-between;color:#bdb7ae;font:11px/1.5 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+#projects .dollyNav{display:flex;gap:6px;max-width:65%;overflow:auto;scrollbar-width:thin}
+#dollyCounter{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+#projects .dollyNav button{border:1px solid #ffffff30;background:transparent;color:#bdb7ae;min-width:33px;height:30px;cursor:pointer;font:12px Arial,sans-serif;flex-shrink:0}
+#projects .dollyNav button[aria-current="true"]{color:#0a0b0e;background:#d8b46d;border-color:#d8b46d}
+html[lang="fa"] #projects .dollyCopy{text-align:right;direction:rtl}
+html[lang="fa"] #projects .dollyTitle{font-family:Vazirmatn,Tahoma,sans-serif;font-size:clamp(23px,2.5vw,34px);line-height:1.6}
+html[lang="fa"] #projects .dollyMeta,html[lang="fa"] #projects .dollyView{font-family:Vazirmatn,Tahoma,sans-serif;letter-spacing:0}
+@media(max-width:700px){
+ #heroScroll{height:450svh!important}
+ #heroScroll .aboutStack{top:max(140px,18svh)!important;left:15vw!important;right:auto!important;width:54vw!important;text-shadow:0 1px 4px #000,0 2px 14px #000!important}
+ #projects .dollySticky{padding:140px 22px 18px;min-height:680px}
+ #projects .projectsHead{display:block!important}
+ #projects .projectsTitle{font-size:25px!important;max-width:95%!important}
+ #projects .projectsLead{display:none!important}
+ #projects .dollyStage{inset:245px 0 70px}
+ #projects .dollyCard{width:66vw;max-height:53svh}
+ #projects .dollyCopy{padding:55px 14px 15px}
+ #projects .dollyTitle{font-size:25px}
+ #projects .dollyMeta{font-size:11px}
+ #projects .dollyFooter{bottom:20px;letter-spacing:0}
+}
+/* Requested section colour exchange; Services keeps its existing colour. */
+#about{background:#ededed!important;background-color:#ededed!important;color:#303030!important}
+#about .motherTitle,#about .motherText,#about .motherText p,#about .coreCard h3,#about .metric strong,#about .visualNote{color:#303030!important}
+#about .coreCard p,#about .metric span,#about .sectionEyebrow{color:#555!important}
+#about .coreCard,#about .metric{background:#ffffff60!important;border-color:#30303030!important}
+#contact{background:#030917!important;background-color:#030917!important}
+/* Upright dimensional devices, retaining the same project links and adjacent copy. */
+#services .hnShowcase{min-height:420px;padding:30px 35px;gap:36px}
+#hnDevices{scroll-margin-top:120px}
+#services .hnPhoneLink{perspective:1000px;display:flex;align-items:center;justify-content:center;min-width:165px;text-decoration:none}
+.hnDevice{display:block;position:relative;width:166px;height:350px;flex-shrink:0;padding:6px;border-radius:31px;background:linear-gradient(110deg,#a2a5aa 0%,#292c31 8%,#08090b 35%,#33383e 88%,#969da5);border:1px solid #8d9197;box-shadow:1px 1px 0 #c5c8cc50,-2px -1px 0 #30343a,8px 12px 30px #0008;transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,-9deg));transition:transform .25s ease;transform-style:preserve-3d}
+.hnProjectOak .hnDevice{--ry:9deg}
+.hnDevice::before{content:"";position:absolute;left:-3px;top:68px;width:2px;height:43px;background:linear-gradient(#8d949d,#33383f);border-radius:2px}
+.hnDevice::after{content:"";position:absolute;right:-3px;top:94px;width:2px;height:35px;background:#747b83;border-radius:2px}
+.hnDeviceScreen{display:flex;flex-direction:column;position:relative;height:100%;overflow:hidden;border-radius:25px;background:#050507;box-shadow:inset 0 0 0 1px #000}
+.hnDeviceIsland{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:51px;height:14px;border-radius:20px;background:#000;z-index:2;box-shadow:0 0 0 1px #ffffff08}
+.hnDeviceIsland::after{content:"";position:absolute;width:4px;height:4px;background:#101d38;border-radius:50%;right:7px;top:5px}
+.hnDeviceBar{height:55px;flex-shrink:0;padding:26px 8px 6px;display:flex;align-items:center;justify-content:space-between;color:#fff;font:9px Georgia,serif}
+.hnDeviceBar img{width:19px;height:20px;object-fit:contain}
+.hnDevicePhoto{width:100%;height:calc(100% - 84px);object-fit:cover;object-position:center;display:block;flex:1;min-height:0}
+.hnDeviceBottom{height:29px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#ccc;font-size:10px;position:relative}
+.hnDeviceBottom::after{content:"";position:absolute;bottom:4px;left:32%;right:32%;height:3px;border-radius:5px;background:#ddd}
+@media(max-width:760px){#services .hnShowcase{gap:12px;padding:22px 15px}.hnDevice{width:145px;height:306px;border-radius:27px}.hnDeviceScreen{border-radius:21px}#services .hnPhoneLink{min-width:145px}}
+@media(max-width:540px){#services .hnShowcase{align-items:start;gap:8px;padding:20px 10px}#services .hnPhoneLink{min-width:0;max-width:100%;margin-bottom:22px}.hnDevice{width:132px;height:280px;padding:5px;border-radius:25px}.hnDeviceScreen{border-radius:20px}.hnDeviceBar{font-size:8px}.hnDeviceIsland{width:45px;height:12px}#services .hnProject h3{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.hnDevice{transform:none!important;transition:none}}
+@media(prefers-reduced-motion:reduce){
+ #projects{height:auto!important}
+ #projects .dollySticky{height:auto;position:relative;overflow:visible}
+ #projects .dollyStage{position:relative;inset:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;overflow:visible;perspective:none;margin:35px 0 70px}
+ #projects .dollyCard{position:relative;left:auto;top:auto;transform:none!important;opacity:1!important;width:100%;max-height:none;visibility:visible!important}
+ #projects .dollyFooter{position:relative;left:auto;right:auto;bottom:auto}
+}

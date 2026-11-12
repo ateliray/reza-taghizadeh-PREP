@@ -3,8 +3,8 @@
 'use strict';
 if (window.HomeNeshanEmbed) return;
 const projects = Object.freeze({
-  paradise:{name:'Paradise',url:'https://ateliray.github.io/paradise-farmaniye-sonbol/paradise.html'},
-  'oak-villa':{name:'Oak Villa',url:'https://ateliray.github.io/oak-villa/oakvilla.html'}
+  paradise:{name:'Paradise',url:'https://homeneshan.com/p/b94a7ead-fe90-4f31-8e20-b031cfa7fd8e'},
+  'oak-villa':{name:'Oak Villa',url:'https://homeneshan.com/p/dfc45c75-dd55-42b9-bd09-84d43457d7b9'}
 });
 const ratio=(430*886/620+160)/430;
 let host,root,dialog,stage,canvas,frame,closeButton,notice,message,retry,direct,timer,current,saved,opener;
@@ -123,7 +123,7 @@ function open(key,trigger=document.activeElement){
 }
 document.addEventListener('click',e=>{
  const trigger=e.target.closest?.('[data-homeneshan-project]');
- if(!trigger||!Object.hasOwn(projects,trigger.dataset.homeneshanProject))return;
+ if(!trigger||trigger.hasAttribute('data-homeneshan-direct')||!Object.hasOwn(projects,trigger.dataset.homeneshanProject))return;
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;
  e.preventDefault();e.stopImmediatePropagation();open(trigger.dataset.homeneshanProject,trigger);
 },true);

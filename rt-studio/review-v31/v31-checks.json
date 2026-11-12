@@ -1,0 +1,278 @@
+{
+  "checks": [
+    "owner project scope",
+    "manager project scope",
+    "employee project scope",
+    "client project scope",
+    "accountant project scope",
+    "employee only internal channel",
+    "employee no finance",
+    "employee only assigned room",
+    "receipt separate from design approval",
+    "employee message",
+    "client no unpublished history",
+    "client no internal messages",
+    "client only client channel",
+    "two picture comparison",
+    "zoom comparison",
+    "client decision bound to version",
+    "review separates publication",
+    "publication visible to client",
+    "receipt not automatically paid",
+    "accountant payment verification",
+    "new output version",
+    "new output remains private",
+    "file adds to draft",
+    "channel switch clears attachment",
+    "no document horizontal overflow 1366",
+    "no document horizontal overflow 1024",
+    "no document horizontal overflow 768",
+    "no document horizontal overflow 390",
+    "signup exactly four fields",
+    "signup pending no role escalation",
+    "generic signin failure",
+    "demo login routes to role",
+    "financial records scoped to selected project",
+    "removed assignment removes employee project",
+    "password recovery requires admin identity check",
+    "auth mobile no overflow",
+    "no JavaScript exceptions"
+  ],
+  "errors": [],
+  "layouts": [
+    {
+      "name": "v31-owner-overview-1920x1200",
+      "width": 1920,
+      "documentWidth": 1920,
+      "height": 1200,
+      "main": {
+        "x": 196,
+        "y": 72,
+        "width": 1320,
+        "height": 1128,
+        "top": 72,
+        "right": 1516,
+        "bottom": 1200,
+        "left": 196
+      },
+      "chat": {
+        "x": 1516,
+        "y": 92,
+        "width": 380,
+        "height": 1084,
+        "top": 92,
+        "right": 1896,
+        "bottom": 1176,
+        "left": 1516
+      }
+    },
+    {
+      "name": "v31-owner-lobby-1920x1200",
+      "width": 1920,
+      "documentWidth": 1920,
+      "height": 1232,
+      "main": {
+        "x": 196,
+        "y": 72,
+        "width": 1320,
+        "height": 1159.921875,
+        "top": 72,
+        "right": 1516,
+        "bottom": 1231.921875,
+        "left": 196
+      },
+      "chat": {
+        "x": 1516,
+        "y": 92,
+        "width": 380,
+        "height": 1084,
+        "top": 92,
+        "right": 1896,
+        "bottom": 1176,
+        "left": 1516
+      }
+    },
+    {
+      "name": "v31-manager-overview-1920x1200",
+      "width": 1920,
+      "documentWidth": 1920,
+      "height": 1200,
+      "main": {
+        "x": 196,
+        "y": 72,
+        "width": 1320,
+        "height": 1128,
+        "top": 72,
+        "right": 1516,
+        "bottom": 1200,
+        "left": 196
+      },
+      "chat": {
+        "x": 1516,
+        "y": 92,
+        "width": 380,
+        "height": 1084,
+        "top": 92,
+        "right": 1896,
+        "bottom": 1176,
+        "left": 1516
+      }
+    },
+    {
+      "name": "v31-manager-lobby-1920x1200",
+      "width": 1920,
+      "documentWidth": 1920,
+      "height": 1232,
+      "main": {
+        "x": 196,
+        "y": 72,
+        "width": 1320,
+        "height": 1159.921875,
+        "top": 72,
+        "right": 1516,
+        "bottom": 1231.921875,
+        "left": 196
+      },
+      "chat": {
+        "x": 1516,
+        "y": 92,
+        "width": 380,
+        "height": 1084,
+        "top": 92,
+        "right": 1896,
+        "bottom": 1176,
+        "left": 1516
+      }
+    },
+    {
+      "name": "v31-employee-overview-1920x1200",
+      "width": 1920,
+      "documentWidth": 1920,
+      "height": 1200,
+      "main": {
+        "x": 196,
+        "y": 72,
+        "width": 1320,
+        "height": 1128,
+        "top": 72,
+        "right": 1516,
+        "bottom": 1200,
+        "left": 196
+      },
+      "chat": {
+        "x": 1516,
+        "y": 92,
+        "width": 380,
+        "height": 1084,
+        "top": 92,
+        "right": 1896,
+        "bottom": 1176,
+        "left": 1516
+      }
+    },
+    {
+      "name": "v31-employee-lobby-1920x1200",
+      "width": 1920,
+      "documentWidth": 1920,
+      "height": 1200,
+      "main": {
+        "x": 196,
+        "y": 72,
+        "width": 1320,
+        "height": 1128,
+        "top": 72,
+        "right": 1516,
+        "bottom": 1200,
+        "left": 196
+      },
+      "chat": {
+        "x": 1516,
+        "y": 92,
+        "width": 380,
+        "height": 1084,
+        "top": 92,
+        "right": 1896,
+        "bottom": 1176,
+        "left": 1516
+      }
+    },
+    {
+      "name": "v31-client-overview-1920x1200",
+      "width": 1920,
+      "documentWidth": 1920,
+      "height": 1200,
+      "main": {
+        "x": 196,
+        "y": 72,
+        "width": 1320,
+        "height": 1128,
+        "top": 72,
+        "right": 1516,
+        "bottom": 1200,
+        "left": 196
+      },
+      "chat": {
+        "x": 1516,
+        "y": 92,
+        "width": 380,
+        "height": 1084,
+        "top": 92,
+        "right": 1896,
+        "bottom": 1176,
+        "left": 1516
+      }
+    },
+    {
+      "name": "v31-client-lobby-1920x1200",
+      "width": 1920,
+      "documentWidth": 1920,
+      "height": 1200,
+      "main": {
+        "x": 196,
+        "y": 72,
+        "width": 1320,
+        "height": 1128,
+        "top": 72,
+        "right": 1516,
+        "bottom": 1200,
+        "left": 196
+      },
+      "chat": {
+        "x": 1516,
+        "y": 92,
+        "width": 380,
+        "height": 1084,
+        "top": 92,
+        "right": 1896,
+        "bottom": 1176,
+        "left": 1516
+      }
+    },
+    {
+      "name": "v31-accountant-overview-1920x1200",
+      "width": 1920,
+      "documentWidth": 1920,
+      "height": 1200,
+      "main": {
+        "x": 196,
+        "y": 72,
+        "width": 1320,
+        "height": 1128,
+        "top": 72,
+        "right": 1516,
+        "bottom": 1200,
+        "left": 196
+      },
+      "chat": {
+        "x": 1516,
+        "y": 92,
+        "width": 380,
+        "height": 1084,
+        "top": 92,
+        "right": 1896,
+        "bottom": 1176,
+        "left": 1516
+      }
+    }
+  ]
+}

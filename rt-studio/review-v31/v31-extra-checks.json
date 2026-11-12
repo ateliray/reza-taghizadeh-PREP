@@ -1,0 +1,7 @@
+{
+  "checks": [
+    "annotation attached to exact version and sent locally",
+    "internal version blocked from client attachment",
+    "password show and hide"
+  ]
+}

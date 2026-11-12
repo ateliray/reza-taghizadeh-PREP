@@ -1,0 +1,1 @@
+window.HERO_CONFIG={"count":135,"variants":{"desktop":{"width":1600,"height":900},"tablet":{"width":900,"height":1200,"crop":{"left":795,"top":0,"width":1148,"height":1530}},"mobile":{"width":648,"height":864,"crop":{"left":795,"top":0,"width":1148,"height":1530}}},"crop":{"left":795,"top":0,"width":1148,"height":1530}};

@@ -1,0 +1,32 @@
+[
+  {
+    "role": "owner",
+    "width": 1920,
+    "height": 1200,
+    "footer": 1175.515625
+  },
+  {
+    "role": "manager",
+    "width": 1920,
+    "height": 1200,
+    "footer": 1175.515625
+  },
+  {
+    "role": "employee",
+    "width": 1920,
+    "height": 1200,
+    "footer": 1175.515625
+  },
+  {
+    "role": "client",
+    "width": 1920,
+    "height": 1200,
+    "footer": 1175.515625
+  },
+  {
+    "role": "accountant",
+    "width": 1920,
+    "height": 1200,
+    "footer": 779.828125
+  }
+]

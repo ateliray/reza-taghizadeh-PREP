@@ -6,3 +6,6 @@
 *.mp4
 *.mov
 *.zip
+node_modules/
+tools/editor-history/
+tools/uploaded-originals/

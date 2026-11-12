@@ -1,0 +1,35 @@
+{
+  "mobileWidth": 390,
+  "demoLogins": [
+    {
+      "projects": 4,
+      "role": "owner"
+    },
+    {
+      "projects": 2,
+      "role": "manager"
+    },
+    {
+      "projects": 1,
+      "role": "employee"
+    },
+    {
+      "projects": 1,
+      "role": "client"
+    },
+    {
+      "projects": 4,
+      "role": "accountant"
+    }
+  ],
+  "siteTabToAuth": "passed",
+  "sourceBehavior": "unchanged v31 roles.js, roles.css, media.js, avatars.js and reference.css",
+  "desktopOverflow": false,
+  "preview": "http://127.0.0.1:8785/",
+  "employeeLobby": "passed",
+  "mobileOverflow": false,
+  "returnToSite": "passed",
+  "date": "2026-11-12",
+  "logout": "passed",
+  "productionAuthentication": "not connected; demo only"
+}

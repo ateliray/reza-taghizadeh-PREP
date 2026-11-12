@@ -1,0 +1,130 @@
+[
+  {
+    "file": "avatars.js",
+    "sha256": "c9bd1fc6b07efc794afe2426e63d65118fa1b6633431923a56b58a016df65555"
+  },
+  {
+    "file": "check-v31.cjs",
+    "sha256": "90bd51e808935a4b160ab251f197e352e441a79534f54ebfc104609092c6fd66"
+  },
+  {
+    "file": "media.js",
+    "sha256": "e6efcf48c69db8f9f53b098678d77196989b5fdecddf6fd9790e3feb5baf53b8"
+  },
+  {
+    "file": "reference.css",
+    "sha256": "a100f1dfec3e5d3dd3c3530ffee2e2acf5999eb29c41ede1462c7307e68ba498"
+  },
+  {
+    "file": "REVIEW.md",
+    "sha256": "1a22033c2b71cb378a40726455dd26f2bd254e794c81ebadf48778c2e4d0e43e"
+  },
+  {
+    "file": "roles.css",
+    "sha256": "fa1d230a8458f0e407af71a764e37e8b004cffd7d6348e9982cded1fa287f585"
+  },
+  {
+    "file": "roles.js",
+    "sha256": "bddcba83bc870f3770e8ee6128eaad217714dab7dc94bfb0b06e4ea88d56e16b"
+  },
+  {
+    "file": "rt-studio-v19-light-exploratory.png",
+    "sha256": "9475c8376f8623291d339ecf8bcaf8f1d9048ce3c9cad53934fa3c4b0f1dbeb2"
+  },
+  {
+    "file": "rt-studio-v25-concept-square.png",
+    "sha256": "c7c6dc8e728ba2bdf01d15e922495f855d624bc82363cdc26969e54554ad7947"
+  },
+  {
+    "file": "rt-studio-v25-existing-portrait.png",
+    "sha256": "32ad1b49d0e8db8a74834b5b3639b42d47fe364f15410ed03366e3557923c963"
+  },
+  {
+    "file": "rt-studio-v31-auth.html",
+    "sha256": "69c35e8a79796d14508e5b799dcd123a4df5cd33b723f64b8bdcce19644f0ebf"
+  },
+  {
+    "file": "rt-studio-v31-roles.html",
+    "sha256": "071797c2802401cc89d778350cb20072afd6194598b475a8943b026fa5150499"
+  },
+  {
+    "file": "v31-accountant-overview-1920x1200.png",
+    "sha256": "150312a368afd43bbbfcf5ee42ccb989af75b61bad981a6165205b2eb5d501c4"
+  },
+  {
+    "file": "v31-auth-mobile-390.png",
+    "sha256": "90e506184645d3c32bfe7a177219b1b1477ad008aad9f1886b5fee8d8550f16c"
+  },
+  {
+    "file": "v31-checks.json",
+    "sha256": "4d9ca0b21aaaa5615602f5830e91de23bb6f771c734dda7ee47fa052376e0941"
+  },
+  {
+    "file": "v31-client-lobby-1920x1200.png",
+    "sha256": "996d1a737ae74b6479dd8a93207a8856faced3633a700305caafac5b2ae3d5ee"
+  },
+  {
+    "file": "v31-client-overview-1920x1200.png",
+    "sha256": "44b10e5c260fc7318acb1f729308bfa5dabcd1b21adbbc47addc8f4cc9d84b51"
+  },
+  {
+    "file": "v31-compare-1920x1200.png",
+    "sha256": "031d48cc5bc799379a9933032aca264f3a3c73e2706914049ca3d1925ea02bf3"
+  },
+  {
+    "file": "v31-employee-lobby-1920x1200.png",
+    "sha256": "97e56c8c8198e63380a78898bc9a309d6f2210deee40997f71343d2b28565837"
+  },
+  {
+    "file": "v31-employee-overview-1920x1200.png",
+    "sha256": "0d619d94d44214b8fdc4434a83bbaf06bd31228ee6db062781d40577e5d77b61"
+  },
+  {
+    "file": "v31-extra-checks.json",
+    "sha256": "d43d8040174075da98f423b9be4790144e403844d78debc03c5d44e44662c678"
+  },
+  {
+    "file": "v31-final-layout.json",
+    "sha256": "f380c3f686d802f4d44c9fd6b5825b6f320b11997eb2c3f468c67afafb4e0fb1"
+  },
+  {
+    "file": "v31-manager-lobby-1920x1200.png",
+    "sha256": "4085de282783e2fc8f602010c3f13303077cc7d3c78369ed8658436a0419693e"
+  },
+  {
+    "file": "v31-manager-overview-1920x1200.png",
+    "sha256": "c254344facaf8fd6eac701ec8ce55cb91ae4824556c28c0dcd666a77ca28c1d2"
+  },
+  {
+    "file": "v31-owner-lobby-1920x1200.png",
+    "sha256": "a52311170a0a997a922a083b0dca60d4bb7f90c019485a7caa051f2472dc1330"
+  },
+  {
+    "file": "v31-owner-overview-1920x1200.png",
+    "sha256": "40a6e41f764eedc0c47308ae45bc7a60380bc3426b0e7d634d28ccfbd42623d6"
+  },
+  {
+    "file": "v31-responsive-1024.png",
+    "sha256": "28f3d9bc6d83af31b2d6e0f1567d428f25241328a6213e2f5f8d14d652bdc4d7"
+  },
+  {
+    "file": "v31-responsive-1366.png",
+    "sha256": "ade8bfe7bb34e7a92ded91ea5f5b8ba834c624c7e1a72faf9c4797ef807ee4b4"
+  },
+  {
+    "file": "v31-responsive-390.png",
+    "sha256": "470a035c5823698dabf2aeca1e2cab2c5e33e43f6ecb7c64a04c4a96715fb71f"
+  },
+  {
+    "file": "v31-responsive-768.png",
+    "sha256": "e34d787e7c7f8ef37d5aecb94ac7c688221492e404b42ba4203dabf05bfa5093"
+  },
+  {
+    "file": "v31-signin-1920x1200.png",
+    "sha256": "4581b9cd572ee4c2a23623e6758660d52e387272868d1a067fce3e3985212a5f"
+  },
+  {
+    "file": "v31-signup-1920x1200.png",
+    "sha256": "8397ca6ec6c9ede82370499233b556d7ea7066c01543dc1ac0087ca5097f9f30"
+  }
+]

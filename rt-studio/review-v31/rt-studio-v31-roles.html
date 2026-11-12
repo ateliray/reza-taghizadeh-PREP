@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RT Studio — بررسی پنج نقش</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="reference.css"><link rel="stylesheet" href="roles.css"><link rel="stylesheet" href="integration.css"></head>
+<body><div id="app">
+<header class="top"><div class="brand"><span class="logo">RT</span><span>RT STUDIO</span></div><div class="demo-switch" dir="rtl"><span>پیش‌نمایش نقش</span><label class="sr-only" for="role">نقش نمایشی</label><select id="role"><option value="owner">مدیر کل · رضا</option><option value="manager">مدیر داخلی · سپیده</option><option value="employee">کارمند · الهه</option><option value="client">کارفرما · هرمیداس</option><option value="accountant">حسابدار</option></select><small>دادهٔ نمونه · ورود واقعی نیست</small></div><button class="profile" id="profile"></button></header>
+<div class="layout">
+<nav class="rail projects" aria-label="پروژه‌ها"><h2>پروژه‌ها</h2><button class="overview-link" data-action="overview">دید کلی</button><div id="project-items"></div><p class="rail-note">اعلان‌ها: موارد باز<br><span class="blue">تیم</span> · <span style="color:#9063b3">کارفرما</span></p></nav>
+<nav class="rail spaces" aria-label="فضاهای پروژه"><h2>فضاها</h2><div id="space-items"></div><p class="rail-note" id="space-note"></p></nav>
+<main class="main" id="main"></main><aside class="inspector-wrap"><section class="inspector tg-panel" id="chat"></section></aside>
+</div><div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="modal" aria-labelledby="modal-title"><header class="modal-head"><div><h2 id="modal-title"></h2><p id="modal-subtitle"></p></div><button data-action="close" aria-label="بستن">×</button></header><div id="modal-body"></div></dialog>
+</div><script src="media.js"></script><script src="avatars.js"></script><script src="roles.js"></script><script src="integration.js"></script></body></html>
